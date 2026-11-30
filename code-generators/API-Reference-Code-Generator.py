@@ -819,6 +819,8 @@ class APIReferenceGenerator:
         tag = content["tags"][2][3:].replace(" ", "-").lower()
         if "collaboration" in api_call:
             tag = "project-collaborator"
+        elif "nodes" in api_call:
+            tag = "project-node"
         tag = EXAMPLE_OVERRIDES.get(tag, tag)
         if tag == "ai-assistance":
             tag += "/" + "/".join(
