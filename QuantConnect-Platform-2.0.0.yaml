@@ -309,6 +309,32 @@ paths:
         "401":
           $ref: '#/components/responses/UnauthorizedErrorResponse'
       operationId: updateProjectNodes
+  /nodes/stop:
+    post:
+      tags:
+        - 01 Cloud Platform
+        - 99 API Reference
+        - 02 Project Management
+        - 06 Nodes
+        - 03 Stop Nodes
+      summary: Stop the activity running on a node of your organization.
+      description: To get the Id of a node, call the <a href='/docs/v2/cloud-platform/api-reference/project-management/nodes/read-project-nodes'>/projects/nodes/read</a> endpoint. On a research node, this endpoint stops the research session. On an agent node, it stops every agent deployment. On a backtest node, it stops and deletes the running backtest. On a live node, it stops the live algorithm. The Stop button on the <a href='/docs/v2/cloud-platform/organizations/resources#18-Stop-Nodes'>Resources page</a> calls this endpoint.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StopNodeRequest'
+        required: true
+      responses:
+        "200":
+          description: Base API response class.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RestResponse'
+        "401":
+          $ref: '#/components/responses/UnauthorizedErrorResponse'
+      operationId: stopNode
   /files/create:
     post:
       tags:
@@ -6202,6 +6228,11 @@ components:
           description: Collection of research nodes.
           items:
             $ref: '#/components/schemas/Node'
+        agent:
+          type: array
+          description: Collection of agent nodes.
+          items:
+            $ref: '#/components/schemas/Node'
       description: Contains sets of node lists for each target environment.
     NodePrices:
       type: object
@@ -8651,6 +8682,21 @@ components:
           items:
             type: string
       description: Request to update the nodes of a project.
+    StopNodeRequest:
+      type: object
+      required:
+        - organizationId
+        - nodeId
+      properties:
+        organizationId:
+          type: string
+          examples:
+            - 5cad178b20a1d52567b534553413b691
+          description: Id of the organization that owns the node.
+        nodeId:
+          type: string
+          description: Id of the node to stop.
+      description: Request to stop a node.
     Version:
       type: object
       properties:
