@@ -10,9 +10,9 @@
 
 <p>
 	Refer to the <a href="/pricing">Pricing</a> page to see the price of each agent node model.
-	Your first organization includes one free A-MICRO agent node, which is capped at 100,000 tokens per month.
-	The token cap is lifted and the node is replaced when you <a href='/docs/v2/cloud-platform/organizations/billing#07-Change-Organization-Tiers'>upgrade your organization to a paid tier</a> and <a href='/docs/v2/cloud-platform/organizations/resources#15-Add-Nodes'>add a new agent node</a>.
-	Paid agent nodes don't have the 100,000-token cap, but a fair use token allowance applies over a weekly rolling window.
+	Your first organization includes one free A-MICRO agent node, which has a token allowance over a weekly rolling window.
+	The node is replaced when you <a href='/docs/v2/cloud-platform/organizations/billing#07-Change-Organization-Tiers'>upgrade your organization to a paid tier</a> and <a href='/docs/v2/cloud-platform/organizations/resources#15-Add-Nodes'>add a new agent node</a>.
+	Paid agent nodes have a larger fair use token allowance over the same weekly rolling window.
 	If you use tokens beyond the weekly quota, upgrade to the next agent node model or <a href='/docs/v2/ai-assistance/bring-your-own-key'>bring your own key</a>.
 </p>
 
@@ -22,10 +22,12 @@
 </p>
 
 <p>
-	The free A-MICRO agent node runs one deployment at a time per user.
-	A deployment stays active for 30 minutes after its last response, so you can continue the conversation without waiting for a new server to start.
-	During that time, you can send more prompts to the same conversation, but you can't start a new conversation on the A-MICRO node.
-	To start a new conversation sooner, <a href='/docs/v2/ai-assistance/deployments#04-Delete-Deployments'>delete the previous deployment</a> or <a href='/docs/v2/cloud-platform/organizations/resources#15-Add-Nodes'>add a paid agent node</a>.
+	The free A-MICRO agent node runs one deployment at a time per user, and each conversation runs for less than 10 minutes.
+	Until then, the deployment stays active after each response, so you can send more prompts without waiting for a new server.
+	During that time, you can't start a new conversation on the A-MICRO node.
+	To start a new conversation sooner, <a href='/docs/v2/ai-assistance/deployments#04-Delete-Deployments'>delete the previous deployment</a>.
+	When the conversation reaches the time limit, the deployment stops, and you can start a new conversation.
+	To run longer conversations, <a href='/docs/v2/cloud-platform/organizations/resources#15-Add-Nodes'>add a paid agent node</a>.
 </p>
 
 <p>
