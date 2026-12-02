@@ -167,13 +167,13 @@ Docs: <https://www.quantconnect.com/docs/v2/ai-assistance/deployments#05-Quotas>
 
 ### How many tokens does the free agent node include?
 
-Your first organization includes one free A-MICRO agent node, capped at 100,000 tokens per month. The cap is lifted when you upgrade to a paid tier and add a new agent node. Paid agent nodes have no monthly cap, but a fair-use token allowance applies over a weekly rolling window.
+Your first organization includes one free A-MICRO agent node, which has a token allowance over a weekly rolling window. The node is replaced when you upgrade to a paid tier and add a new agent node. Paid agent nodes have a larger fair-use token allowance over the same weekly rolling window.
 
 Docs: <https://www.quantconnect.com/docs/v2/ai-assistance/deployments#05-Quotas>
 
 ### Why can't I start a new conversation on the free agent node?
 
-The free A-MICRO agent node runs one deployment at a time per user, and a deployment stays active for 30 minutes after its last response so you can continue the conversation. During that time, you can keep prompting the same conversation, but a new one is refused. To start a new conversation sooner, delete the previous deployment or add a paid agent node.
+The free A-MICRO agent node runs one deployment at a time per user, and each conversation runs for less than 10 minutes. Until then, the deployment stays active after each response, so you can keep prompting the same conversation, but a new one is refused. To start a new conversation sooner, delete the previous deployment. When the conversation reaches the time limit, the deployment stops, and you can start a new conversation. To run longer conversations, add a paid agent node.
 
 Docs: <https://www.quantconnect.com/docs/v2/ai-assistance/deployments#05-Quotas>
 
