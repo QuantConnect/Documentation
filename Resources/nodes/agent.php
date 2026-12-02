@@ -13,7 +13,7 @@
 	Your first organization includes one free A-MICRO agent node, which has a token allowance over a weekly rolling window.
 	The node is replaced when you <a href='/docs/v2/cloud-platform/organizations/billing#07-Change-Organization-Tiers'>upgrade your organization to a paid tier</a> and <a href='/docs/v2/cloud-platform/organizations/resources#15-Add-Nodes'>add a new agent node</a>.
 	Paid agent nodes have a larger fair use token allowance over the same weekly rolling window.
-	If you use tokens beyond the weekly quota, upgrade to the next agent node model or <a href='/docs/v2/ai-assistance/bring-your-own-key'>bring your own key</a>.
+	If you use tokens beyond the weekly quota, upgrade to the next agent node model or, on a paid agent node, <a href='/docs/v2/ai-assistance/bring-your-own-key'>bring your own key</a>.
 </p>
 
 <p>
