@@ -26,7 +26,8 @@
 	Until then, the deployment stays active after each response, so you can send more prompts without waiting for a new server.
 	During that time, you can't start a new conversation on the A-MICRO node.
 	To start a new conversation sooner, <a href='/docs/v2/ai-assistance/deployments#04-Delete-Deployments'>delete the previous deployment</a>.
-	When the conversation reaches the time limit, the deployment stops, and you can start a new conversation.
+	When the conversation reaches the time limit, the deployment stops.
+	Once it stops, you can start a new conversation if your weekly token allowance isn't used up.
 	To run longer conversations, <a href='/docs/v2/cloud-platform/organizations/resources#15-Add-Nodes'>add a paid agent node</a>.
 </p>
 

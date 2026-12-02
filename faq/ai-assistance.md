@@ -173,7 +173,7 @@ Docs: <https://www.quantconnect.com/docs/v2/ai-assistance/deployments#05-Quotas>
 
 ### Why can't I start a new conversation on the free agent node?
 
-The free A-MICRO agent node runs one deployment at a time per user, and each conversation runs for less than 10 minutes. Until then, the deployment stays active after each response, so you can keep prompting the same conversation, but a new one is refused. To start a new conversation sooner, delete the previous deployment. When the conversation reaches the time limit, the deployment stops, and you can start a new conversation. To run longer conversations, add a paid agent node.
+The free A-MICRO agent node runs one deployment at a time per user, and each conversation runs for less than 10 minutes. Until then, the deployment stays active after each response, so you can keep prompting the same conversation, but a new one is refused. To start a new conversation sooner, delete the previous deployment. When the conversation reaches the time limit, the deployment stops. Once it stops, you can start a new conversation if your weekly token allowance isn't used up. To run longer conversations, add a paid agent node.
 
 Docs: <https://www.quantconnect.com/docs/v2/ai-assistance/deployments#05-Quotas>
 
