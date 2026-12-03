@@ -37,6 +37,7 @@ $brokerages = array(
       "Webull",
       "Public",
       "Clear Street",
+      "Interactive Brokers FIX",
       "eToro"
 );
 $brokerageNumber = array_search($brokerageName, $brokerages) + 1;
@@ -95,7 +96,8 @@ Select a brokerage:
 20) Webull
 21) Public
 22) Clear Street
-23) eToro
+23) Interactive Brokers FIX
+24) eToro
 Enter an option: <?=$brokerageNumber?></pre>
 </div>
 
