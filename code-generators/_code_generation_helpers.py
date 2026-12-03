@@ -1,19 +1,22 @@
 from base64 import b64encode
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 from json import dumps, loads
 from os import environ
 from re import findall, finditer
 from time import time
 from typing import List
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, available_timezones
 
 WRITING_ALGORITHMS = '03 Writing Algorithms'
 INDICATORS = f'{WRITING_ALGORITHMS}/28 Indicators/01 Supported Indicators'
 API_REFERENCE = f'{WRITING_ALGORITHMS}/98 API Reference/'
-MHDB = "https://raw.githubusercontent.com/QuantConnect/Lean/master/Data/market-hours/market-hours-database.json"
+MHDB = "https://raw.githubusercontent.com/QuantConnect/Lean/master/Data/market-hours/market-hours.json"
+# The MHDB in the format that had no version, which LEAN reads if the file above doesn't exist
+MHDB_V1 = "https://raw.githubusercontent.com/QuantConnect/Lean/master/Data/market-hours/market-hours-database.json"
 SPDB = "https://raw.githubusercontent.com/QuantConnect/Lean/master/Data/symbol-properties/symbol-properties-database.csv"
 KNOWN_MISSING_INDICATORS = ["ValueAtRisk"]
 
@@ -284,6 +287,277 @@ def _convert_time_zone(times: dict, source: str, target: str) -> dict:
         converted = local.replace(tzinfo=ZoneInfo(source), fold=1).astimezone(timezone.utc).astimezone(ZoneInfo(target))
         result[converted.date()] = (f'{converted.month}/{converted.day}/{converted.year}', converted.strftime('%H:%M:%S'))
     return result
+
+_DAYS_OF_WEEK = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
+_ONE_DAY = timedelta(days=1)
+_TIME_ZONE_IDS = {}
+
+def _lower_names(value):
+    """Lower the names of a JSON value. LEAN doesn't read the names of the MHDB case sensitive,
+    and when a name is defined more than once it uses the first definition."""
+    if isinstance(value, dict):
+        result = {}
+        for name, item in value.items():
+            result.setdefault(name.lower(), _lower_names(item))
+        return result
+    if isinstance(value, list):
+        return [_lower_names(x) for x in value]
+    return value
+
+def _parse_date(text: str) -> date:
+    """Parse a date of the MHDB, yyyyMMdd, which LEAN also reads with dashes."""
+    return datetime.strptime(str(text).strip().replace('-', ''), '%Y%m%d').date()
+
+def _parse_calendar(calendar: dict) -> dict:
+    """Parse a calendar of the MHDB: its override level, its time zone and what it says of each of its dates, which is
+    the name of its kind of day, its open and/or close time, or the segments of its session.
+
+    A calendar holds the dates of each kind of day in 'days', and the dates with their own hours, grouped by them, in 'hours'.
+    As in LEAN, a kind of day that is defined more than once has the dates of all its definitions, and the first definition
+    of a date is the one used. A calendar can set 'noticeDays', which is how many days before its last date LEAN starts to log
+    that it ends: 0 is never, for dates that are not known ahead of time, like the ones a market closed because of an outage,
+    and a negative number is that many days after its last date. It is parsed like the rest."""
+    properties = {}
+    for name, value in calendar.items():
+        properties.setdefault(name.lower(), value)
+
+    days = {}
+    for kind, dates in (properties.get('days') or {}).items():
+        for text in dates:
+            days.setdefault(_parse_date(text), kind.lower())
+    for hours in properties.get('hours') or []:
+        hours = _lower_names(hours)
+        value = hours['session'] if 'session' in hours else {name: hours[name] for name in ('open', 'close') if name in hours}
+        for text in hours.get('dates') or []:
+            days.setdefault(_parse_date(text), value)
+    return {
+        'overrideLevel': properties.get('overridelevel', 0),
+        'timeZone': _get_time_zone_id(properties['timezone']) if properties.get('timezone') else None,
+        'days': days}
+
+def _get_time_zone_id(name: str) -> str:
+    """Get the id of a time zone of the MHDB, which LEAN doesn't read case sensitive."""
+    if not _TIME_ZONE_IDS:
+        _TIME_ZONE_IDS.update({x.lower(): x for x in available_timezones()})
+    name = name.strip()
+    # Fixed offsets, like UTC-05, are not in the list of ids
+    return _TIME_ZONE_IDS.get(name.lower(), name.upper() if name.lower().startswith('utc') else name)
+
+def _parse_time(text: str) -> timedelta:
+    """Parse a time of the MHDB, [-][d.]hh:mm:ss: an offset from midnight, which can be negative or above a day."""
+    sign = -1 if text.startswith('-') else 1
+    *days, hours, minutes, seconds = map(int, text.lstrip('-').replace('.', ':').split(':'))
+    return sign * timedelta(days=sum(days), hours=hours, minutes=minutes, seconds=seconds)
+
+def _format_time(time: timedelta) -> str:
+    """Format a time of day as the MHDB does, where the end of the day is 1.00:00:00."""
+    if time == _ONE_DAY:
+        return '1.00:00:00'
+    seconds = int(time.total_seconds())
+    return f'{seconds // 3600:02}:{seconds % 3600 // 60:02}:{seconds % 60:02}'
+
+def _parse_session(segments: list) -> list:
+    return [(_parse_time(x['start']), _parse_time(x['end']), x['state'].lower()) for x in segments]
+
+def _parse_schedule(schedule: dict) -> dict:
+    """Split an item of a schedule into the date it starts, the session of each day of the week and the session of each kind of day."""
+    result = {'from': date.min, 'sessions': {}, 'kinds': {}}
+    for name, value in schedule.items():
+        if name == 'from':
+            result['from'] = _parse_date(value)
+            continue
+        days = name.split('-')
+        if len(days) > 2 or any(x not in _DAYS_OF_WEEK for x in days):
+            result['kinds'][name] = _parse_session(value)
+            continue
+        # A day of the week, or an inclusive range of them like 'monday-friday'. As in LEAN, the first session of a day is used
+        first, last = _DAYS_OF_WEEK.index(days[0]), _DAYS_OF_WEEK.index(days[-1])
+        for i in range((last - first) % 7 + 1):
+            result['sessions'].setdefault((first + i) % 7, _parse_session(value))
+    return result
+
+def _get_hours_by_day(sessions: dict) -> dict:
+    """Get the segments of each day of the week from midnight to midnight. A session belongs to one day
+    but it can start the evening before or end after midnight, so its segments are split by day."""
+    hours = {}
+    for day, session in sessions.items():
+        for start, end, state in session:
+            shift = start // _ONE_DAY
+            while shift * _ONE_DAY < end:
+                midnight = shift * _ONE_DAY
+                hours.setdefault((day + shift) % 7, []).append((max(start - midnight, timedelta()), min(end - midnight, _ONE_DAY), state))
+                shift += 1
+    return {
+        _DAYS_OF_WEEK[day]: [{'start': _format_time(start), 'end': _format_time(end), 'state': state} for start, end, state in sorted(hours[day])]
+        for day in sorted(hours)}
+
+def _get_market_open(session: list) -> timedelta:
+    """Get the start of the regular hours of a session, or of the session if it has no regular hours."""
+    return next((start for start, _, state in session if state == 'market'), session[0][0])
+
+def _get_market_close(session: list) -> timedelta:
+    """Get the end of the regular hours of a session, or of the session if it has no regular hours."""
+    return next((end for _, end, state in reversed(session) if state == 'market'), session[-1][1])
+
+# The names of the security types of LEAN, as the keys of its entries have them
+_SECURITY_TYPES = {x.lower(): x for x in [
+    'Base', 'Equity', 'Option', 'Commodity', 'Forex', 'Future', 'Cfd', 'Crypto', 'FutureOption', 'Index', 'IndexOption', 'CryptoFuture']}
+
+def _get_entry_key(security_type: str, market: str, ticker: str) -> str:
+    """Get the key LEAN gives the entry of a ticker, like 'Future-cme-ES', which is the one the pages use.
+    The names of the MHDB are not case sensitive and the file has them in lower case."""
+    # '*' is every ticker of the market without an entry of its own, which LEAN keys as '[*]' and reads both ways
+    if ticker.strip() == '*':
+        ticker = '[*]'
+    return f'{_SECURITY_TYPES.get(security_type.lower(), security_type)}-{market.lower()}-{ticker.upper()}'
+
+def resolve_market_hours(database: dict, today: date = None) -> dict:
+    """Resolve what the market hours pages show of each entry of the MHDB: its exchange time zone, the segments
+    of each day of the week, and its holidays, early closes and late opens in its exchange time zone.
+
+    The result is keyed by the key LEAN gives the entry of each ticker, like 'Future-cme-ES'.
+
+    The entries are grouped by security type. An entry is for a market and one or more of its tickers, where '*',
+    or '[*]', stands for every ticker without an entry of its own, and it names its schedule and its calendars, which it
+    shares with other entries. An entry that is 'delisted' is kept for the history of its tickers, which no longer
+    trade, and is resolved like the rest. A schedule is a list where each
+    item holds the session of each day of the week and kind of day, and applies from its 'from' date on. A calendar
+    holds the dates of each kind of day, 'closed' or the name of a kind of day whose session the schedule defines,
+    and the dates that have their own hours: an open and/or close time, or the segments of the session.
+    The pages show the schedule that applies today."""
+    today = today or date.today()
+    # LEAN doesn't read names case sensitive: the ones of the properties, calendars, kinds of day, days of the week and time zones
+    database = {name.lower(): value for name, value in database.items()}
+    calendars, parsed_calendars = {}, {}
+    for name, calendar in database['calendars'].items():
+        # As in LEAN, the first definition of a calendar is used
+        calendars.setdefault(name.lower(), calendar)
+
+    def get_calendar(name):
+        # Entries share their calendars
+        name = name.lower()
+        if name not in parsed_calendars:
+            parsed_calendars[name] = _parse_calendar(calendars[name])
+        return parsed_calendars[name]
+
+    named_schedules, parsed_schedules = {}, {}
+    for name, schedule in database['schedules'].items():
+        # As in LEAN, the first definition of a schedule is used
+        named_schedules.setdefault(name.lower(), schedule)
+
+    def get_schedules(name):
+        # Entries share their schedules
+        name = name.lower()
+        if name not in parsed_schedules:
+            # As in LEAN, the first item of a schedule that starts on a date is used
+            by_start_date = {}
+            for item in map(_parse_schedule, _lower_names(named_schedules[name])):
+                by_start_date.setdefault(item['from'], item)
+            parsed_schedules[name] = [by_start_date[x] for x in sorted(by_start_date)]
+        return parsed_schedules[name]
+
+    resolved = {}
+    entries = [(security_type, _lower_names(entry)) for security_type, group in database['entries'].items() for entry in group]
+    for security_type, entry in entries:
+        # As in LEAN, the first definition of a ticker is used
+        keys = [_get_entry_key(security_type, entry['market'], ticker) for ticker in entry['tickers']]
+        keys = [key for key in dict.fromkeys(keys) if key not in resolved]
+        if not keys:
+            continue
+        time_zone = _get_time_zone_id(entry['exchangetimezone'])
+        schedules = get_schedules(entry['schedule'])
+
+        def get_schedule(day):
+            # As in LEAN, the first item of the schedule also applies before its start date
+            return next((x for x in reversed(schedules[1:]) if x['from'] <= day), schedules[0])
+
+        def to_local(day, time, source_time_zone):
+            # A time is an offset from the date's midnight in the source time zone
+            local = datetime(day.year, day.month, day.day) + time
+            if source_time_zone != time_zone:
+                # fold=1 matches LEAN's lenient resolver, which takes the later offset for ambiguous times
+                local = local.replace(tzinfo=ZoneInfo(source_time_zone), fold=1).astimezone(timezone.utc).astimezone(ZoneInfo(time_zone))
+            return local.replace(tzinfo=None)
+
+        def add(times, local):
+            times[f'{local.month}/{local.day}/{local.year}'] = local.strftime('%H:%M:%S')
+
+        # For a date in more than one calendar the one with the highest override level is used, whatever the order the entry lists them in,
+        # where 'regular' means it's a normal day. As in LEAN, the first calendar of the entry is used among the ones of a level
+        days, levels = {}, {}
+        entry_calendars = [get_calendar(name) for name in entry.get('calendars', [])]
+        for calendar in sorted(entry_calendars, key=lambda x: x['overrideLevel']):
+            level = calendar['overrideLevel']
+            for day, value in calendar['days'].items():
+                if levels.get(day) != level:
+                    days[day], levels[day] = (value, calendar['timeZone']), level
+
+        holidays, early_closes, late_opens = [], {}, {}
+        for day, (value, calendar_time_zone) in sorted(days.items()):
+            if isinstance(value, dict):
+                # The session of the day of the week, closing earlier and/or opening later
+                if 'close' in value:
+                    add(early_closes, to_local(day, _parse_time(value['close']), calendar_time_zone))
+                if 'open' in value:
+                    add(late_opens, to_local(day, _parse_time(value['open']), calendar_time_zone))
+                continue
+            if isinstance(value, str) and value.lower() == 'regular':
+                continue
+
+            # The date has its own session: none, the one of a kind of day, or the segments the calendar gives
+            schedule = get_schedule(day)
+            if isinstance(value, list):
+                session, session_time_zone = _parse_session(value), calendar_time_zone
+            else:
+                session, session_time_zone = schedule['kinds'].get(value.lower(), []), time_zone
+            if not session:
+                holidays.append(f'{day.month}/{day.day}/{day.year}')
+                continue
+
+            # It's an early close or a late open if its regular hours end before or start after the ones of the day of the week
+            regular = schedule['sessions'].get((day.weekday() + 1) % 7)
+            if regular:
+                market_close = to_local(day, _get_market_close(session), session_time_zone)
+                if market_close < to_local(day, _get_market_close(regular), time_zone):
+                    add(early_closes, market_close)
+                market_open = to_local(day, _get_market_open(session), session_time_zone)
+                if market_open > to_local(day, _get_market_open(regular), time_zone):
+                    add(late_opens, market_open)
+
+        for key in keys:
+            # The tickers of an entry show the same
+            resolved[key] = {
+                'exchangeTimeZone': time_zone,
+                **_get_hours_by_day(get_schedule(today)['sessions']),
+                'holidays': list(holidays), 'earlyCloses': dict(early_closes), 'lateOpens': dict(late_opens)}
+    return resolved
+
+def get_market_hours() -> dict:
+    """Fetch the MHDB and resolve what the market hours pages show of each of its entries."""
+    try:
+        # The file holds the MHDB once per version of its format, keyed by the version number
+        versions = loads(get_text_content(MHDB))
+        database = next((value for name, value in versions.items() if name.strip().isdigit() and int(name) == 2), None)
+        if database is None:
+            raise ValueError(f"The MHDB file holds the versions {', '.join(versions)} of its format, this generator reads version 2")
+        return resolve_market_hours(database)
+    except HTTPError as error:
+        if error.code != 404:
+            raise
+
+    # LEAN's master branch only has the MHDB in the format that had no versions
+    entries = get_json_content(MHDB_V1)["entries"]
+    exceptions = resolve_market_hours_exceptions(entries)
+    resolved = {}
+    for key, entry in entries.items():
+        resolved[key] = {'exchangeTimeZone': entry.get('exchangeTimeZone', '')}
+        for day in _DAYS_OF_WEEK:
+            if day in entry and entry[day]:
+                resolved[key][day] = entry[day]
+        for field, value in exceptions[key].items():
+            if value or field in entry:
+                resolved[key][field] = value
+    return resolved
 
 def resolve_market_hours_exceptions(entries: dict) -> dict:
     """Resolve each MHDB entry's holidays, earlyCloses and lateOpens with the inheritance rules of

@@ -180,7 +180,7 @@ Docs: <https://www.quantconnect.com/docs/v2/lean-cli/datasets/format-and-storage
 
 ### Why does the CLI change the market hours and symbol properties files?
 
-Every day, the CLI updates `data/market-hours/market-hours-database.json` and `data/symbol-properties/symbol-properties-database.csv`. To disable these updates, set the `file-database-last-update` value in `lean.json` to a date in the future.
+Every day, the CLI updates `data/market-hours/market-hours.json` and `data/symbol-properties/symbol-properties-database.csv`. To disable these updates, set the `file-database-last-update` value in `lean.json` to a date in the future.
 
 Docs: <https://www.quantconnect.com/docs/v2/lean-cli/datasets/format-and-storage#04-Data-Updates>
 

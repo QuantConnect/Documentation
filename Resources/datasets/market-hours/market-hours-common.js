@@ -75,7 +75,8 @@ function renderHoursSection(divId, category, fullname, timezone, entry, state) {
         const msgs = {
             'premarket': '<p>Pre-market trading is not available.</p>',
             'market': '',
-            'postmarket': '<p>Post-market trading is not available.</p>'
+            'postmarket': '<p>Post-market trading is not available.</p>',
+            'overnight': '<p>Overnight trading is not available.</p>'
         };
         el.innerHTML = msgs[state] || '';
         return;
@@ -218,6 +219,7 @@ function render(key, prefix, names, isUsEquity) {
     renderHoursSection(prefix + '-pre-market', 'pre-market', fullname, tz, entry, 'premarket');
     renderHoursSection(prefix + '-regular', 'regular trading', fullname, tz, entry, 'market');
     renderHoursSection(prefix + '-post-market', 'post-market', fullname, tz, entry, 'postmarket');
+    renderHoursSection(prefix + '-overnight', 'overnight', fullname, tz, entry, 'overnight');
     renderHolidays(prefix + '-holidays', fullname, entry.holidays, isUsEquity);
     renderEarlyCloses(prefix + '-early-closes', fullname, tz, entry.earlyCloses);
     renderLateOpens(prefix + '-late-opens', fullname, tz, entry.lateOpens);
