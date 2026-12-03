@@ -65,7 +65,12 @@ caps are the number of nodes the organization may subscribe to.
 | Workspace capacity | 500 MB | 2 GB | 4 GB | 20 GB | 50 GB |
 | Object Store | none | 50 MB, capped | expandable | expandable | expandable, download with the derived data agreement |
 | Second and tick data, API, LEAN CLI | no | yes | yes | yes | yes |
-| Live trading, paper included | no | yes | yes, plus Trading Technologies and the live Futures feed | plus IB Financial Advisor, prime and FIX brokerages | plus Bloomberg EMSX, on-premises LEAN Enterprise |
+| Live trading, paper included | no | yes | yes, plus Trading Technologies and the live Futures feed | plus IB Financial Advisor, prime and professional FIX brokerages | plus Bloomberg EMSX, on-premises LEAN Enterprise |
+
+The Trading Firm "FIX brokerages" are the professional FIX venues, not
+Interactive Brokers FIX: IB FIX order routing works on every paid tier and is
+not a plan line (the customer subscribes to QuantConnect in the IB Client
+Portal). Only IB Financial Advisor accounts need Trading Firm.
 
 Notes that customers ask about:
 
