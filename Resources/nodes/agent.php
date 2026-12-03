@@ -22,7 +22,7 @@
 </p>
 
 <p>
-	The free A-MICRO agent node runs one deployment at a time per user, and each conversation runs for less than 10 minutes.
+	The free A-MICRO agent node runs one deployment at a time per user, and each conversation stops after about 7 minutes.
 	Until then, the deployment stays active after each response, so you can send more prompts without waiting for a new server.
 	During that time, you can't start a new conversation on the A-MICRO node.
 	To start a new conversation sooner, <a href='/docs/v2/ai-assistance/deployments#04-Delete-Deployments'>delete the previous deployment</a>.
