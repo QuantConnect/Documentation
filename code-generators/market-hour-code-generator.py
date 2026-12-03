@@ -1,11 +1,9 @@
 from json import dumps
 from pathlib import Path
-from _code_generation_helpers import SPDB, MHDB, get_json_content, get_text_content, resolve_market_hours_exceptions
+from _code_generation_helpers import SPDB, get_text_content, get_market_hours
 
 root = Path("Resources/datasets/market-hours")
 root.mkdir(exist_ok=True, parents=True)
-
-days = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"]
 
 # Get contract names from SPDB
 # CSV columns: market, symbol, type, description, ...
@@ -26,10 +24,8 @@ contracts_real.update({
     'HSI': 'Hang Seng Index'
 })
 
-# Fetch and parse MHDB
-raw_dict = get_json_content(MHDB)
-entries = raw_dict["entries"]
-exceptions = resolve_market_hours_exceptions(entries)
+# Fetch and parse MHDB: the fields the JS rendering needs of each entry
+entries = get_market_hours()
 
 SKIP = ["IndexOption-usa-RUTW", "IndexOption-usa-SPXW"]
 EXCEPTIONS = ['base', 'crypto', 'equity-india', 'index-india', 'option-india-', 'fxcm', 'spxw']
@@ -51,7 +47,7 @@ JS_FILE_MAP = {
 # Group entries by JS file
 grouped = {}  # js_filename -> { mhdb_key: cleaned_entry }
 
-for key, entry in entries.items():
+for key, clean in entries.items():
     if key in SKIP:
         continue
     if any(x in key.lower() for x in EXCEPTIONS):
@@ -60,15 +56,6 @@ for key, entry in entries.items():
     tmp = key.split("-")
     mapping_key = '-'.join(tmp[0:2]).lower()
     js_file = JS_FILE_MAP.get(mapping_key, 'futures-market-hours.js')
-
-    # Keep only the fields the JS rendering needs
-    clean = {'exchangeTimeZone': entry.get('exchangeTimeZone', '')}
-    for day in days:
-        if day in entry and entry[day]:
-            clean[day] = entry[day]
-    for field, value in exceptions[key].items():
-        if value or field in entry:
-            clean[field] = value
 
     # Forex: only keep the generic [*] entry (no symbol search)
     if js_file == 'forex-market-hours.js' and tmp[-1] != '[*]':

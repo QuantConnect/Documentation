@@ -248,7 +248,7 @@ Docs: <https://www.quantconnect.com/docs/v2/lean-engine/data-format/key-concepts
 
 ### Which time zone are the times in LEAN data files?
 
-The times are in the data time zone of the security, which can differ from its exchange time zone. To find it, look up the `dataTimeZone` value in `market-hours/market-hours-database.json`. LEAN converts the times to the exchange time zone when it reads the files.
+The times are in the data time zone of the security, which can differ from its exchange time zone. To find it, look up the `dataTimeZone` value in `market-hours/market-hours.json`. LEAN converts the times to the exchange time zone when it reads the files.
 
 Docs: <https://www.quantconnect.com/docs/v2/lean-engine/data-format/key-concepts#04-Time-Representation>
 
