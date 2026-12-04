@@ -389,9 +389,9 @@ The QuantConnect API has no quotas, but your MCP client and its LLM provider hav
 
 Docs: <https://www.quantconnect.com/docs/v2/ai-assistance/mcp-server/key-concepts#07-Quotas>
 
-### Why shouldn't my MCP client poll for backtest status?
+### How does my MCP client get backtest and optimization results?
 
-The `create_backtest` and `create_optimization` tools queue the job and return an Id right away. When the job finishes, the server delivers the results to the client as a new message. Calling `read_backtest` or `read_optimization` before then returns empty or stale data.
+The `create_backtest` and `create_optimization` tools queue the job and return an Id right away. To get the results, call `read_backtest` or `read_optimization` with the Id. While the job runs, the response shows its status and progress without the final results. Once the job completes or fails, the response holds the final status and results. While a job runs, wait more than two minutes between reads.
 
 Docs: <https://www.quantconnect.com/docs/v2/ai-assistance/mcp-server/key-concepts#04-Tools>
 
