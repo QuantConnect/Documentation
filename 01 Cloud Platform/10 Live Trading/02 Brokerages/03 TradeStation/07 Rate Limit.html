@@ -29,11 +29,4 @@
 
 <p>Streaming endpoints have concurrent-connection limits but don't consume the request quota. For more information about the rate limits, see <a rel="nofollow" target="_blank" href="https://api.tradestation.com/docs/fundamentals/rate-limiting/">Rate Limiting</a> in the TradeStation documentation.</p>
 
-<p>To respect these limits, our integration manages the request rate for you in two ways:</p>
-
-<ul>
-    <li><b>Proactive throttling</b>: A per-resource-group token bucket paces requests to stay under the quota.</li>
-    <li><b>Reactive back-off</b>: If a request receives an <code>HTTP 429 (Too Many Requests)</code> response, the integration waits for the period the <code>X-RateLimit-Reset</code> (or <code>Retry-After</code>) header specifies and then retries the request instead of failing the operation.</li>
-</ul>
-
-<p>The first time the integration throttles a resource group or receives a 429 response, it sends your algorithm a one-time warning so you know throttling may reduce your throughput.</p>
+<p>TradeStation applies these limits to each login. Our integration doesn't throttle or retry requests. If a request exceeds the quota, TradeStation rejects it and the integration sends TradeStation's error message to your algorithm.</p>
