@@ -26,8 +26,8 @@
 
 <h4>Backtests</h4>
 <ul>
-  <li><code>create_backtest</code> - Submits an algorithm for backtesting against historical data. The code is compiled, then the backtest is queued to run asynchronously on a worker. Returns a backtest ID acknowledging the job was accepted. When the run finishes, the system will deliver the completed results to you as a new message. Once you create a backtest, in most cases go to sleep and another system will awake you when the backtest is done. Do not poll to check backtest status.</li>
-  <li><code>read_backtest</code> - Reads results and performance stats for previously-completed backtests — for example, ones the user references by ID from an earlier session, or ones whose results have already been delivered in this conversation and you need to re-examine or compare. Do NOT use this to check on a backtest you submitted earlier in this conversation but haven't yet received results for. Those arrive automatically as a new message when ready; calling this tool to fetch them early will return empty or stale data and only delays things.</li>
+  <li><code>create_backtest</code> - Submits an algorithm for backtesting against historical data. The code is compiled, then the backtest is queued to run asynchronously on a worker. Returns a backtest ID acknowledging the job was accepted. To get the results, call <code>read_backtest</code> with this ID.</li>
+  <li><code>read_backtest</code> - Reads the status, results, and performance stats of a backtest. While the backtest runs, the response shows its status and progress without the final results. Once the backtest completes or fails, the response holds the final status and results. While a backtest runs, wait more than two minutes between reads.</li>
   <li><code>read_backtest_orders</code> - Read the orders of a backtest, paginated in placement order. Optionally filter by tag, symbol, type, id or date.</li>
   <li><code>list_backtests</code> - List recent backtests with name, date, and stats. Find specific IDs or review past runs.</li>
   <li><code>update_backtest</code> - Rename a backtest or update its note. Provide at least name or note. Defaults to latest.</li>
@@ -37,8 +37,8 @@
 
 <h4>Optimization</h4>
 <ul>
-  <li><code>create_optimization</code> - Submits an optimization job that runs multiple backtests across parameter combinations to find the best settings. The code is compiled, then the optimization is queued to run asynchronously on workers. Returns an optimization ID acknowledging the job was accepted. When the run finishes, the system will deliver the completed results to you as a new message. Once you create an optimization, in most cases go to sleep and another system will awake you when it is done. Do not poll to check optimization status.</li>
-  <li><code>read_optimization</code> - Read the natural-language interpretation of a completed optimization. Do NOT use this to check on an optimization you submitted earlier in this conversation but haven't yet received results for. Those arrive automatically as a new message when ready; calling this tool to fetch them early will return empty or stale data and only delays things.</li>
+  <li><code>create_optimization</code> - Submits an optimization job that runs multiple backtests across parameter combinations to find the best settings. The code is compiled, then the optimization is queued to run asynchronously on workers. Returns an optimization ID acknowledging the job was accepted. To get the results, call <code>read_optimization</code> with this ID.</li>
+  <li><code>read_optimization</code> - Reads the status of an optimization and, once it completes, the natural-language interpretation of its results. While the optimization runs, the response shows its status and progress without the final results. While an optimization runs, wait more than two minutes between reads.</li>
   <li><code>list_optimizations</code> - List optimizations with name, status, date. Find IDs or review past runs.</li>
   <li><code>delete_optimization</code> - Permanently delete an optimization and results. Cannot be undone.</li>
 </ul>
