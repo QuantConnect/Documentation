@@ -7,4 +7,4 @@ var maxFiles = <?=$research ? "qb." : ""?>ObjectStore.MaxFiles;</pre>
 max_files = <?=$research ? "qb." : "self."?>object_store.max_files</pre>
 </div>
 
-<p>If you need more storage space, <a href='/docs/v2/cloud-platform/object-store#07-Edit-Storage-Plan'>edit your storage plan</a>.</p>
+<p>If you need more storage space, <a href='/docs/v2/cloud-platform/object-store#07-Edit-Storage-Plan'>edit your storage plan</a>. The new plan applies to backtests, research sessions, and live deployments that start after the change. A running live algorithm or research session keeps the quota it started with until you redeploy the algorithm or restart the session.</p>
