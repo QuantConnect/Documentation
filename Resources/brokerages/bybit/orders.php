@@ -63,8 +63,9 @@
                  <li><code class="csharp">GoodTilDate</code><code class="python">good_til_date</code></li>
              </ul>
              Market orders also support <code class="csharp">Day</code><code class="python">DAY</code>.
-            <td><code class='csharp'>TimeInForce.GoodTilCanceled</code><code class='python'>TimeInForce.GOOD_TIL_CANCELED</code></td>
+             <code class="csharp">GoodTilDate</code><code class="python">good_til_date</code> orders expire in backtests, but not in live trading: Bybit keeps them open until they fill or you cancel them.
          </td>
+         <td><code class='csharp'>TimeInForce.GoodTilCanceled</code><code class='python'>TimeInForce.GOOD_TIL_CANCELED</code></td>
       </tr>
       <tr>
          <td><code class="csharp">PostOnly</code><code class="python">post_only</code></td>
