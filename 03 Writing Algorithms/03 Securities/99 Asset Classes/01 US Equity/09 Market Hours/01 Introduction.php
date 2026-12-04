@@ -1,1 +1,3 @@
 <p id="us-equity-description">This page shows the trading hours, holidays, and time zone of the US Equity market.</p>
+
+<p>The pre-market, post-market, and overnight sessions are extended market hours. Your algorithm only receives data from them if you <a href='/docs/v2/writing-algorithms/securities/asset-classes/us-equity/requesting-data#10-Extended-Market-Hours'>enable extended market hours</a>. By default, it only receives data from regular trading hours.</p>
