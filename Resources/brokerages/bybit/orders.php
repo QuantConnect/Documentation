@@ -134,6 +134,7 @@ def on_data(self, slice: Slice) -&gt; None:
     order_properties.reduce_only = False
     self.limit_order(self._symbol, quantity, limit_price, order_properties=order_properties)
 
+    order_properties = BybitOrderProperties()
     order_properties.time_in_force = TimeInForce.good_til_date(datetime(year, month, day))
     order_properties.post_only = False
     order_properties.reduce_only = True
