@@ -7,14 +7,18 @@ on:
 
 jobs:
   check-urls:
+    # Scheduled runs only make sense upstream. Forks can still run this manually.
+    if: github.repository == 'QuantConnect/Documentation' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     permissions:
+      contents: read
       issues: write
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Install dependencies
         run: pip install aiohttp==3.11.14 curl_cffi==0.13.0

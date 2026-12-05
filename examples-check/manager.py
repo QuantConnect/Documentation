@@ -63,8 +63,7 @@ class RegressionTestManager:
 
         # Authenticate
         if not api_client.authenticate():
-            print("Failed to connect to QuantConnect API. Quitting...")
-            return
+            raise SystemExit("Failed to connect to QuantConnect API. Quitting...")
 
         # Parse the docs for all algorithms that we need to backtest.
         algorithms = FileProcessor(compiler_by_language).process_code_blocks(Config.ROOT_DIR)

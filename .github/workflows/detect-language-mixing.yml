@@ -6,6 +6,12 @@ name: Detect language mixing in code blocks
 # code-generators/detect-language-mixing.py for the full explanation.
 
 on:
+  pull_request:
+    paths:
+      - '**.html'
+      - '**.php'
+      - 'code-generators/detect-language-mixing.py'
+      - '.github/workflows/detect-language-mixing.yml'
   schedule:
     # Mondays at 06:00 UTC.
     - cron: '0 6 * * 1'
@@ -14,13 +20,20 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   detect:
+    # The weekly run only makes sense upstream.
+    if: github.event_name != 'schedule' || github.repository == 'QuantConnect/Documentation'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.x'
 

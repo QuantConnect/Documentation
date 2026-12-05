@@ -305,7 +305,7 @@ def process_template(entry: dict[str, Any], lang_key: str) -> CheckResult:
 
 
 def _render_templates_json(templates: list[dict[str, Any]]) -> str:
-    """Serialize templates.json the way the repo stores it: tab indent, CRLF,
+    """Serialize templates.json the way the repo stores it: tab indent, LF,
     list values (tags) kept inline."""
     lines = ["{", '\t"templates": [']
     for i, entry in enumerate(templates):
@@ -324,11 +324,12 @@ def _render_templates_json(templates: list[dict[str, Any]]) -> str:
         lines.append("\t\t}" + ("," if i < len(templates) - 1 else ""))
     lines.append("\t]")
     lines.append("}")
-    return "\r\n".join(lines) + "\r\n"
+    return "\n".join(lines) + "\n"
 
 
 def save_templates(data: dict[str, Any]) -> None:
-    # newline="" disables Windows CRLF translation; the renderer already emits \r\n.
+    # newline="" keeps LF on Windows. Git stores the file with LF, so CRLF would
+    # rewrite every line in the pull request that records new project IDs.
     with open(TEMPLATES_FILE, "w", encoding="utf-8", newline="") as f:
         f.write(_render_templates_json(data["templates"]))
 

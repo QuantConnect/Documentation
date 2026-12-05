@@ -6,11 +6,28 @@ on:
     paths:
       - 'faq/**'
       - 'code-generators/faq_json_generator.py'
+      - '.github/workflows/faq_json_upload.yml'
+  pull_request:
+    paths:
+      - 'faq/**'
+      - 'code-generators/faq_json_generator.py'
+      - '.github/workflows/faq_json_upload.yml'
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Uploads run one at a time, so an older run can't overwrite a newer one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   upload-faq:
+    # Pushes only publish upstream. Forks can still run this manually.
+    if: github.repository == 'QuantConnect/Documentation' || github.event_name != 'push'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
 
     steps:
       - name: Checkout
@@ -22,7 +39,9 @@ jobs:
       - name: Generate FAQ JSON
         run: python code-generators/faq_json_generator.py faq.en.json
 
+      # Only master publishes. A pull request or a manual run on another ref only checks the FAQ builds.
       - name: Configure AWS Credentials
+        if: github.ref == 'refs/heads/master'
         uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-access-key-id: ${{ secrets.AWS_KEY }}
@@ -31,7 +50,9 @@ jobs:
 
       # www reads it from https://s3.amazonaws.com/cdn.quantconnect.com/llm-content/faq.en.json
       - name: Copy FAQ JSON to the CDN
+        if: github.ref == 'refs/heads/master'
         run: aws s3 cp faq.en.json s3://cdn.quantconnect.com/llm-content/faq.en.json --acl bucket-owner-full-control --content-type "application/json" --cache-control "max-age=300"
 
       - name: Copy FAQ Markdown files to the CDN
+        if: github.ref == 'refs/heads/master'
         run: aws s3 cp faq s3://cdn.quantconnect.com/llm-content/faq/ --recursive --exclude "*" --include "*.md" --acl bucket-owner-full-control --content-type "text/markdown; charset=utf-8" --cache-control "max-age=300"

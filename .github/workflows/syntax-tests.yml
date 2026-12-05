@@ -2,6 +2,7 @@ name: Syntax Tests
 
 on:
   push:
+    branches: [master]
     paths:
       - 'project-templates/**'
       - '.github/workflows/syntax-tests.yml'
@@ -11,23 +12,20 @@ on:
       - 'project-templates/**'
       - '.github/workflows/syntax-tests.yml'
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 120
     permissions:
       contents: write
       pull-requests: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
-
-      - name: Liberate disk space
-        uses: jlumbroso/free-disk-space@main
-        with:
-          tool-cache: true
-          large-packages: false
-          docker-images: false
-          swap-storage: false
+        uses: actions/checkout@v7
 
       - name: Define docker helper
         run: |
@@ -39,9 +37,6 @@ jobs:
           docker run -d \
             --workdir /__w/Documentation/Documentation \
             -v /home/runner/work:/__w \
-            -e DOCS_TEMPLATE_USER_ID=${{ secrets.QUANTCONNECT_USER_ID }} \
-            -e DOCS_TEMPLATE_USER_TOKEN="${{ secrets.QUANTCONNECT_API_TOKEN }}" \
-            -e DOCS_TEMPLATE_ORG_ID=${{ secrets.QUANTCONNECT_ORG_ID }} \
             --name test-container \
             quantconnect/lean:foundation \
             tail -f /dev/null
@@ -52,17 +47,20 @@ jobs:
           runInContainer python -u project-templates/python/run_syntax_check.py
 
       - name: Run Project Match Check
-        # Repository secrets (QuantConnect credentials) are not exposed to
-        # pull_request runs from forks, so skip this step for fork PRs to avoid
-        # failing on missing credentials. It still runs on push and on PRs from
-        # branches in this repo. The syntax check above runs for every trigger.
-        if: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository }}
+        # This step uploads each changed template to its cloud project, so only
+        # master runs it. The syntax check above runs for every trigger.
+        if: github.repository == 'QuantConnect/Documentation' && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          DOCS_TEMPLATE_USER_ID: ${{ secrets.QUANTCONNECT_USER_ID }}
+          DOCS_TEMPLATE_USER_TOKEN: ${{ secrets.QUANTCONNECT_API_TOKEN }}
+          DOCS_TEMPLATE_ORG_ID: ${{ secrets.QUANTCONNECT_ORG_ID }}
         run: |
-          runInContainer python -u project-templates/run_project_match_check.py
+          docker exec -e DOCS_TEMPLATE_USER_ID -e DOCS_TEMPLATE_USER_TOKEN -e DOCS_TEMPLATE_ORG_ID \
+            test-container python -u project-templates/run_project_match_check.py
 
       - name: Open PR for templates.json changes
-        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/master'
-        uses: peter-evans/create-pull-request@v6
+        if: always() && github.repository == 'QuantConnect/Documentation' && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: auto/update-template-project-ids
           title: Update templates.json with new project IDs

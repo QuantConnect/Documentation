@@ -8,7 +8,6 @@ import contextlib
 import importlib.util
 import io
 import json
-import os
 import pathlib
 import tempfile
 import unittest
@@ -369,10 +368,8 @@ class GeneratedPagesTests(unittest.TestCase):
             if path.read_text().startswith(_module.GENERATED_COMMENT)
         }
         with tempfile.TemporaryDirectory() as folder:
-            cwd = pathlib.Path.cwd()
-            os.chdir(folder)
-            self.addCleanup(os.chdir, cwd)
-            with contextlib.redirect_stdout(io.StringIO()):
+            # Leave the folder before it's deleted: Windows can't delete the working directory.
+            with contextlib.chdir(folder), contextlib.redirect_stdout(io.StringIO()):
                 _module.APIReferenceGenerator(spec_path).generate()
             written = {path.relative_to(folder) for path in (pathlib.Path(folder) / reference).rglob("*.html")}
         self.assertEqual(set(), committed - written)

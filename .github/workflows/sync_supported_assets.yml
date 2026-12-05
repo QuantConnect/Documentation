@@ -20,12 +20,21 @@ on:
         type: boolean
         default: true
 
+permissions:
+  contents: read
+
+# Syncs run one at a time, so an older run can't overwrite a newer one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Sync the dataset pages
         env:
@@ -45,7 +54,7 @@ jobs:
 
       - name: Upload the pre-change sections
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dataset-page-snapshot
           path: snapshot.json
