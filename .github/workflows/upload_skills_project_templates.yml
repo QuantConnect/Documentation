@@ -4,18 +4,35 @@ on:
   push:
     branches: [master]
     paths:
-      - '**/SKILL.md'
-      - 'skill-templates/**/references/**'
+      - 'skill-templates/**'
       - 'project-templates/**'
+      - '.github/workflows/upload_skills_project_templates.yml'
+  pull_request:
+    paths:
+      - 'skill-templates/**'
+      - 'project-templates/**'
+      - '.github/workflows/upload_skills_project_templates.yml'
   workflow_dispatch:  # Run on manual trigger
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# Uploads run one at a time, so an older run can't overwrite a newer one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   upload_skills_project_templates:
+    # Pushes only publish upstream. Forks can still run this manually.
+    if: github.repository == 'QuantConnect/Documentation' || github.event_name != 'push'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Bundle Skills
         # Validate and bundle all SKILL.md files into a single zip for upload.
@@ -25,7 +42,7 @@ jobs:
       - name: Zip
         run: zip -r llm-content.zip skills/ project-templates/
 
-      # Only master publishes. A manual run on another ref only validates the bundle.
+      # Only master publishes. A pull request or a manual run on another ref only validates the bundle.
       - name: Configure AWS Credentials
         if: github.ref == 'refs/heads/master'
         uses: aws-actions/configure-aws-credentials@v6

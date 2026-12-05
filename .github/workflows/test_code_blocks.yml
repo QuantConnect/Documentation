@@ -5,16 +5,18 @@ on:
     - cron: "0 5 1 * *"  # Runs at midnight ET (05:00 UTC) on the 1st of every month
   workflow_dispatch:  # Run on manual trigger
 
+permissions:
+  contents: read
+
 jobs:
   test:
+    # Scheduled runs only make sense upstream. Forks can still run this manually.
+    if: github.repository == 'QuantConnect/Documentation' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
-
-      - name: Free space
-        run: df -h && rm -rf /opt/hostedtoolcache* && df -h
+        uses: actions/checkout@v7
 
       - name: Build base Docker image
         run: docker build -t example-regression-base-image -f examples-check/DockerfileRegressionBase .
@@ -23,15 +25,33 @@ jobs:
         run: docker build -t example-regression-test-image -f examples-check/DockerfileRegressionTest .
 
       - name: Run regression tests
+        # Stop before the 6-hour job limit, so the results still reach Slack.
+        timeout-minutes: 330
+        env:
+          DOCS_REGRESSION_TEST_USER_ID: ${{ secrets.QUANTCONNECT_USER_ID }}
+          DOCS_REGRESSION_TEST_USER_TOKEN: ${{ secrets.QUANTCONNECT_API_TOKEN }}
         run: |
+          # Without pipefail, tee hides a crash of the test run.
+          set -o pipefail
           docker run --tmpfs /mnt/ramdisk:rw,size=1g \
-            -e DOCS_REGRESSION_TEST_USER_ID=${{ secrets.QUANTCONNECT_USER_ID }} \
-            -e DOCS_REGRESSION_TEST_USER_TOKEN="${{ secrets.QUANTCONNECT_API_TOKEN }}" \
+            -e DOCS_REGRESSION_TEST_USER_ID -e DOCS_REGRESSION_TEST_USER_TOKEN \
             example-regression-test-image 2>&1 | tee test_output.log
 
       - name: Post results to Slack
+        if: always()
+        env:
+          SLACK_URL: ${{ secrets.SLACK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          LOGS=$(cat test_output.log)
-          jq -n --arg text "$LOGS" '{text: $text}' | \
-            curl --fail -X POST -H 'Content-type: application/json' -d @- \
-            ${{ secrets.SLACK_URL }}
+          touch test_output.log
+          failed=$(grep -c -- '-> Backtest failed' test_output.log || true)
+          if grep -q 'Finished all testing' test_output.log; then
+            found=$(grep -oE 'Found [0-9]+ algorithms' test_output.log | grep -oE '[0-9]+')
+            summary="Test Code Blocks: $failed of $found code blocks failed."
+          else
+            summary="Test Code Blocks did not finish: $failed code blocks failed before it stopped."
+          fi
+          # The summary goes first because Slack truncates long messages.
+          jq -n --arg summary "$summary $RUN_URL" --rawfile log test_output.log \
+            '{text: ($summary + "\n\n" + $log)}' | \
+            curl --fail -X POST -H 'Content-type: application/json' -d @- "$SLACK_URL"

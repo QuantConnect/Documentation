@@ -1,0 +1,66 @@
+name: Report Workflow Failures
+
+# GitHub only notifies the person who last edited a workflow's cron line when a
+# scheduled run fails, so a broken workflow can stay red for months. This workflow
+# opens one issue for each workflow that fails on master and closes the issue when
+# that workflow next succeeds.
+#
+# "Check Documentation for Broken Links" isn't listed because it files its own issue.
+
+on:
+  workflow_run:
+    workflows:
+      - Check External Repos for Broken Links
+      - Detect language mixing in code blocks
+      - Lint OpenAPI spec with vacuum
+      - Run All Code Generators
+      - SEO Image Update
+      - Single-HTML-Page Documentation Generation
+      - Sync Dataset Page Supported Assets
+      - Syntax Tests
+      - Test Code Blocks
+      - Unit Tests
+      - Update Change Log
+      - Update Python API Reference
+      - Upload FAQ JSON
+      - Upload Skills and Project Templates to S3
+    types: [completed]
+    branches: [master]
+
+permissions:
+  issues: write
+
+jobs:
+  report:
+    # Pull request runs are the author's to watch.
+    if: >-
+      github.repository == 'QuantConnect/Documentation' &&
+      contains(fromJSON('["schedule", "push", "workflow_dispatch"]'), github.event.workflow_run.event)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: "Workflow failing on master: ${{ github.event.workflow_run.name }}"
+          WORKFLOW: ${{ github.event.workflow_run.name }}
+          RESULT: ${{ github.event.workflow_run.event }}/${{ github.event.workflow_run.conclusion }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          issue=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number,title \
+            --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+
+          case "$RESULT" in
+            */success)
+              [[ -z "$issue" ]] || gh issue close "$issue" --comment "The workflow succeeded again: $RUN_URL"
+              ;;
+            # A scheduled run is cancelled when it reaches its time limit. A push run is
+            # only cancelled when a newer push replaces it, and a manual run has someone
+            # watching it.
+            schedule/failure | schedule/timed_out | schedule/cancelled | push/failure | push/timed_out)
+              [[ -n "$issue" ]] || gh issue create --title "$TITLE" --label bug --body "The **$WORKFLOW** workflow failed on master: $RUN_URL
+
+          This issue closes itself when the workflow next succeeds on master. The \`Report Workflow Failures\` workflow opened it."
+              ;;
+          esac

@@ -5,9 +5,16 @@ on:
     - cron:  "0 10 * * 5" # Runs "at 10 UTC every Friday" (see https://crontab.guru)
   workflow_dispatch:  # Run on manual trigger
 
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   run_all:
+    # Scheduled runs only make sense upstream. Forks can still run this manually.
+    if: github.repository == 'QuantConnect/Documentation' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -62,7 +69,8 @@ jobs:
           fi
 
       - name: Create Pull Request
-        if: always()
+        # Only master opens the pull request. A run on another ref would overwrite its branch.
+        if: always() && github.ref == 'refs/heads/master'
         uses: peter-evans/create-pull-request@v8
         with:
           branch: github-action-code-generators

@@ -5,16 +5,21 @@ on:
     - cron: "0 23 * * 5" # Runs at 23:00 UTC every Friday
   workflow_dispatch:  # Run on manual trigger
 
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
 jobs:
   build:
+    # Scheduled runs only make sense upstream. Forks can still run this manually.
+    if: github.repository == 'QuantConnect/Documentation' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
-
-      - name: Free space
-        run: df -h && rm -rf /opt/hostedtoolcache* && df -h
+        uses: actions/checkout@v7
 
       - name: Install dependencies (pip)
         run: |-
@@ -25,11 +30,15 @@ jobs:
       - name: Run the Change Log Generator
         run: python code-generators/change_log/changes.py
         env:
-          GH_ACCESS_TOKEN: ${{ secrets.GH_ACCESS_TOKEN }}
+          # The workflow token reads the public commits, pull requests, and issues
+          # the change log needs, and it doesn't expire like a personal token.
+          GH_ACCESS_TOKEN: ${{ github.token }}
           OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
           OPENAI_TOKEN: ${{ secrets.OPENAI_TOKEN }}
 
+      # Only master publishes. A manual run on another ref only checks the change log builds.
       - name: Configure AWS Credentials
+        if: github.ref == 'refs/heads/master'
         uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-access-key-id: ${{ secrets.AWS_KEY }}
@@ -37,4 +46,7 @@ jobs:
           aws-region: us-west-1
 
       - name: Copy files to the S3 website content bucket
-        run: aws s3 cp ./change-log.json s3://${{ secrets.AWS_BUCKET }}/change-log.json --cache-control "max-age=300"
+        if: github.ref == 'refs/heads/master'
+        env:
+          AWS_BUCKET: ${{ secrets.AWS_BUCKET }}
+        run: aws s3 cp ./change-log.json "s3://$AWS_BUCKET/change-log.json" --cache-control "max-age=300"

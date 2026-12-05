@@ -5,14 +5,18 @@ on:
     - cron:  "0 10 * * 5" # Runs "at 10 UTC every Friday" (see https://crontab.guru)
   workflow_dispatch:      # Runs on manual trigger
     
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   generate-seo-images:
+    # Scheduled runs only make sense upstream. Forks can still run this manually.
+    if: github.repository == 'QuantConnect/Documentation' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-
-      - name: Free space
-        run: df -h && rm -rf /opt/hostedtoolcache* && df -h
 
       - name: Install dependencies
         run: |-
@@ -22,7 +26,9 @@ jobs:
       - name: Create Images
         run: python code-generators/seo-image-creator.py
 
+      # Only master publishes. A manual run on another ref only checks the images build.
       - name: Create Pull Request
+        if: github.ref == 'refs/heads/master'
         uses: peter-evans/create-pull-request@v8
         with:
           branch: github-action-seo-image-creator
@@ -32,6 +38,7 @@ jobs:
           author: "GitHub Actions <github-actions@github.com>"
 
       - name: Configure AWS Credentials
+        if: github.ref == 'refs/heads/master'
         uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-access-key-id: ${{ secrets.AWS_KEY }}
@@ -39,7 +46,10 @@ jobs:
           aws-region: us-west-1
 
       - name: Copy files to the S3 website content bucket
+        if: github.ref == 'refs/heads/master'
+        env:
+          AWS_BUCKET: ${{ secrets.AWS_BUCKET }}
         run: |-
           mkdir -p ./Resources/social/writing-algorithms/indicators/supported-indicators
           cp ./Resources/indicators/images/* ./Resources/social/writing-algorithms/indicators/supported-indicators
-          aws s3 cp ./Resources/social s3://${{ secrets.AWS_BUCKET }} --recursive --acl bucket-owner-full-control --exclude "*" --include "*.png" --content-type "image/png" --cache-control "max-age=300"
+          aws s3 cp ./Resources/social "s3://$AWS_BUCKET" --recursive --acl bucket-owner-full-control --exclude "*" --include "*.png" --content-type "image/png" --cache-control "max-age=300"

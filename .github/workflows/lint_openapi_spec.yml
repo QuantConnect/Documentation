@@ -2,31 +2,45 @@ name: "Lint OpenAPI spec with vacuum"
 
 on:
   push:
+    branches: [master]
     paths:
       - 'QuantConnect-Platform-2.0.0.yaml'
+      - '.github/workflows/lint_openapi_spec.yml'
   pull_request:
     paths:
       - 'QuantConnect-Platform-2.0.0.yaml'
+      - '.github/workflows/lint_openapi_spec.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
-  pull-requests: write
   issues: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Pinned so a new vacuum release can't change the result of an unrelated pull request.
+  VACUUM_VERSION: "0.43.0"
 
 jobs:
   vacuum-lint:
     name: Run OpenAPI linting with vacuum
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install vacuum
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -fsSL https://quobix.com/scripts/install_vacuum.sh | sh
+          archive="vacuum_${VACUUM_VERSION}_linux_x86_64.tar.gz"
+          release="https://github.com/daveshanley/vacuum/releases/download/v${VACUUM_VERSION}"
+          cd "$RUNNER_TEMP"
+          curl -fsSL -O "$release/$archive" -O "$release/checksums.txt"
+          sha256sum --check --ignore-missing checksums.txt
+          sudo tar -xzf "$archive" -C /usr/local/bin vacuum
 
       - name: Lint OpenAPI specification using vacuum
         id: lint
