@@ -332,7 +332,7 @@ Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/learning-center/train
 
 ### How do I become a Learning Center educator?
 
-Anyone with skills in quant finance, web development, C# and Python, or Jupyter can register by contacting QuantConnect. Educators earn a $5,000 commission per accepted course and a 70% revenue share on their courses.
+Anyone with skills in quant finance, web development, C# and Python, or Jupyter can register by contacting QuantConnect. Educators earn a 70% revenue share on their courses.
 
 Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/learning-center/educators>
 
