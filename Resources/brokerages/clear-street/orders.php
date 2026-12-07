@@ -75,6 +75,7 @@
                     <li><code class="csharp">GoodTilCanceled</code><code class="python">GOOD_TIL_CANCELED</code></li>
                 </ul>
                 Market orders support only <code class="csharp">Day</code><code class="python">DAY</code>, which the brokerage sets automatically.
+                With <code class="csharp">OutsideRegularTradingHours</code><code class="python">outside_regular_trading_hours</code> enabled, a <code class="csharp">GoodTilCanceled</code><code class="python">GOOD_TIL_CANCELED</code> order is sent as a <code class="csharp">Day</code><code class="python">DAY</code> order.
             </td>
             <td><code class='csharp'>TimeInForce.GoodTilCanceled</code><code class='python'>TimeInForce.GOOD_TIL_CANCELED</code></td>
         </tr>
