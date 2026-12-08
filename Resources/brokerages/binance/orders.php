@@ -76,9 +76,7 @@
          <td>
              A <a href='/docs/v2/writing-algorithms/trading-and-orders/order-properties#03-Time-In-Force'>TimeInForce</a> instruction to apply to the order. The following instructions are supported:
              <ul>
-                 <li><code class="csharp">Day</code><code class="python">DAY</code></li>
                  <li><code class="csharp">GoodTilCanceled</code><code class="python">GOOD_TIL_CANCELED</code></li>
-                 <li><code class="csharp">GoodTilDate</code><code class="python">good_til_date</code></li>
              </ul>
          </td>
          <td><code class='csharp'>TimeInForce.GoodTilCanceled</code><code class='python'>TimeInForce.GOOD_TIL_CANCELED</code></td>
@@ -113,13 +111,13 @@ public override void OnData(Slice slice)
     LimitOrder(_symbol, quantity, limitPrice, 
                orderProperties: new BinanceOrderProperties
                { 
-                   TimeInForce = TimeInForce.Day,
+                   TimeInForce = TimeInForce.GoodTilCanceled,
                    PostOnly = false
                });
     LimitOrder(_symbol, quantity, limitPrice, 
                orderProperties: new BinanceOrderProperties
                { 
-                   TimeInForce = TimeInForce.GoodTilDate(new DateTime(year, month, day)),
+                   TimeInForce = TimeInForce.GoodTilCanceled,
                    PostOnly = true
                });
 }</pre>
@@ -135,11 +133,13 @@ def on_data(self, slice: Slice) -&gt; None:
     
     # Override the default order properties
     order_properties = BinanceOrderProperties()
-    order_properties.time_in_force = TimeInForce.DAY
+    order_properties.time_in_force = TimeInForce.GOOD_TIL_CANCELED
     order_properties.post_only = True
     self.limit_order(self._symbol, quantity, limit_price, order_properties=order_properties)
 
-    order_properties.time_in_force = TimeInForce.good_til_date(datetime(year, month, day))
+    order_properties = BinanceOrderProperties()
+    order_properties.time_in_force = TimeInForce.GOOD_TIL_CANCELED
+    order_properties.post_only = True
     self.limit_order(self._symbol, quantity, limit_price, order_properties=order_properties)</pre>
 </div>
 <?php } ?>
