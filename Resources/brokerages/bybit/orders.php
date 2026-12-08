@@ -60,10 +60,7 @@
              A <a href='/docs/v2/writing-algorithms/trading-and-orders/order-properties#03-Time-In-Force'>TimeInForce</a> instruction to apply to the order. The following instructions are supported:
              <ul>
                  <li><code class="csharp">GoodTilCanceled</code><code class="python">GOOD_TIL_CANCELED</code></li>
-                 <li><code class="csharp">GoodTilDate</code><code class="python">good_til_date</code></li>
              </ul>
-             Market orders also support <code class="csharp">Day</code><code class="python">DAY</code>.
-             <code class="csharp">GoodTilDate</code><code class="python">good_til_date</code> orders expire in backtests, but not in live trading: Bybit keeps them open until they fill or you cancel them.
          </td>
          <td><code class='csharp'>TimeInForce.GoodTilCanceled</code><code class='python'>TimeInForce.GOOD_TIL_CANCELED</code></td>
       </tr>
@@ -111,7 +108,7 @@ public override void OnData(Slice slice)
     LimitOrder(_symbol, quantity, limitPrice, 
                orderProperties: new BybitOrderProperties
                { 
-                   TimeInForce = TimeInForce.GoodTilDate(new DateTime(year, month, day)),
+                   TimeInForce = TimeInForce.GoodTilCanceled,
                    PostOnly = false,
                    ReduceOnly = true
                });
@@ -135,7 +132,7 @@ def on_data(self, slice: Slice) -&gt; None:
     self.limit_order(self._symbol, quantity, limit_price, order_properties=order_properties)
 
     order_properties = BybitOrderProperties()
-    order_properties.time_in_force = TimeInForce.good_til_date(datetime(year, month, day))
+    order_properties.time_in_force = TimeInForce.GOOD_TIL_CANCELED
     order_properties.post_only = False
     order_properties.reduce_only = True
     self.limit_order(self._symbol, quantity, limit_price, order_properties=order_properties)</pre>
