@@ -73,9 +73,10 @@
                 <ul>
                     <li><code class="csharp">Day</code><code class="python">DAY</code></li>
                     <li><code class="csharp">GoodTilCanceled</code><code class="python">GOOD_TIL_CANCELED</code></li>
-                    <li><code class="csharp">GoodTilDate</code><code class="python">good_til_date</code></li>
                 </ul>
                 Market orders support only <code class="csharp">Day</code><code class="python">DAY</code>, which the brokerage sets automatically.
+                With <code class="csharp">OutsideRegularTradingHours</code><code class="python">outside_regular_trading_hours</code> enabled, a <code class="csharp">GoodTilCanceled</code><code class="python">GOOD_TIL_CANCELED</code> order is sent as a <code class="csharp">Day</code><code class="python">DAY</code> order.
+                If an order that closes a position takes <code class="csharp">GoodTilDate</code><code class="python">good_til_date</code> from <code class="csharp">DefaultOrderProperties</code><code class="python">default_order_properties</code>, such as the market order of <code class="csharp">Liquidate</code><code class="python">liquidate</code>, it is rejected after Lean has asked to cancel the open non-market orders, so the position can stay open without its protective orders. If your algorithm sets <code class="csharp">GoodTilDate</code><code class="python">good_til_date</code> as its default, change it to <code class="csharp">Day</code><code class="python">DAY</code> or <code class="csharp">GoodTilCanceled</code><code class="python">GOOD_TIL_CANCELED</code>.
             </td>
             <td><code class='csharp'>TimeInForce.GoodTilCanceled</code><code class='python'>TimeInForce.GOOD_TIL_CANCELED</code></td>
         </tr>
@@ -108,11 +109,6 @@ public override void OnData(Slice slice)
                    TimeInForce = TimeInForce.Day,
                    OutsideRegularTradingHours = true
                });
-    LimitOrder(_symbol, quantity, limitPrice,
-               orderProperties: new ClearStreetOrderProperties
-               {
-                   TimeInForce = TimeInForce.GoodTilDate(new DateTime(year, month, day))
-               });
 }</pre>
     <pre class="python">def initialize(self) -&gt; None:
     # Set the default order properties
@@ -126,9 +122,6 @@ def on_data(self, slice: Slice) -&gt; None:
     order_properties = ClearStreetOrderProperties()
     order_properties.time_in_force = TimeInForce.DAY
     order_properties.outside_regular_trading_hours = True
-    self.limit_order(self._symbol, quantity, limit_price, order_properties=order_properties)
-
-    order_properties.time_in_force = TimeInForce.good_til_date(datetime(year, month, day))
     self.limit_order(self._symbol, quantity, limit_price, order_properties=order_properties)</pre>
 </div>
 <? } ?>
