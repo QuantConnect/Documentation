@@ -54,7 +54,7 @@ Docs: <https://www.quantconnect.com/docs/v2/research-environment/key-concepts/re
 
 ### Why doesn't my notebook use the latest version of a project file I changed?
 
-The research session keeps the version of the file it imported when the session started. To load the latest version, restart the Research Environment session. To restart it, stop the research node and then open the notebook again.
+The research session keeps the version of the file it imported until you reload the module or restart the session. To load saved edits to existing methods, pass the module to `importlib.reload` and then import its methods again. For example, call `importlib.reload(helpers)` and then run `from helpers import add`. To import a clean version of the file after you remove or rename methods, restart the Research Environment session. To restart it, stop the research node and then open the notebook again.
 
 Docs: <https://www.quantconnect.com/docs/v2/research-environment/key-concepts/research-engine>
 
