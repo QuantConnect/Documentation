@@ -65,6 +65,8 @@ LEAN_IO_ERROR_URLS = [
     "/docs/v2/writing-algorithm", "/docs/v2/research-environment",
 ]
 CONCURRENCY = 50          # simultaneous HTTP requests
+SOFT_404_RETRIES = 2      # extra requests before reporting a soft 404
+SOFT_404_RETRY_DELAY = 3  # seconds between them
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
 # -- Error categories ---------------------------------------------------------
@@ -263,7 +265,25 @@ def _get_resource_redirects(doc_files: list[str]) -> dict[str, list[str]]:
 
 # -- HTTP checking ------------------------------------------------------------
 
+def _is_soft_404(resp: aiohttp.ClientResponse) -> bool:
+    return str(resp.url).rstrip("/").endswith("/404")
+
+
+async def _recheck_soft_404(session: aiohttp.ClientSession, url: str) -> str | None:
+    """Return the page body if a later request loads it, or None if it keeps redirecting to /404."""
+    for _ in range(SOFT_404_RETRIES):
+        await asyncio.sleep(SOFT_404_RETRY_DELAY)
+        try:
+            async with session.get(url, allow_redirects=True, timeout=aiohttp.ClientTimeout(total=60)) as resp:
+                if resp.status == 200 and not _is_soft_404(resp):
+                    return await resp.text()
+        except Exception:
+            pass
+    return None
+
+
 async def _check_200_response(
+    session: aiohttp.ClientSession,
     resp: aiohttp.ClientResponse,
     url: str,
     files: list[str],
@@ -281,14 +301,20 @@ async def _check_200_response(
         except json.JSONDecodeError:
             pass
 
-    # Check for soft-404 (redirected to /404 page)
-    if str(resp.url).rstrip("/").endswith("/404"):
-        results["soft_404"].append(_fmt("Soft 404 (page not found)", url, files))
+    # Check for soft-404 (redirected to /404 page). The site sometimes redirects
+    # a valid page to /404 for a single request, so only report it if it repeats.
+    body = None
+    if _is_soft_404(resp):
+        body = await _recheck_soft_404(session, url)
+        if body is None:
+            results["soft_404"].append(_fmt("Soft 404 (page not found)", url, files))
+            return
 
     # lean.io resource-only links: check GitHub folder
     if "lean.io" in url and "/docs/v2" in url and "api-reference" not in url:
         if "#" not in url and all("Resources" in f.replace("\\", "/") for f in files):
-            body = await resp.text()
+            if body is None:
+                body = await resp.text()
             if not _check_github_folder_in_html(body):
                 results["invalid_docs_page"].append(
                     _fmt("Not a valid docs page", url, files))
@@ -350,7 +376,7 @@ async def _check_url(
                     case 404:
                         results["404"].append(_fmt("404 Not found", url, files))
                     case 200:
-                        await _check_200_response(resp, url, files, is_github_issue, results)
+                        await _check_200_response(session, resp, url, files, is_github_issue, results)
 
         except Exception:
             results["failed_request"].append(_fmt("Failed to request", url, files))
