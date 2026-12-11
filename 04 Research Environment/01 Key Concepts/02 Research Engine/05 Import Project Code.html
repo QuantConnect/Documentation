@@ -20,4 +20,20 @@ One of the drawbacks of using the Research Environment you may encounter is the 
 add(3, 4)</pre>
 </div></div>
 
-<p class='python'>If you adjust the file that you import, restart the Research Environment session to import the latest version of the file. To restart the Research Environment, <a href='/docs/v2/research-environment/key-concepts/getting-started#05-Stop-Nodes'>stop the research node</a> and then <a href='/docs/v2/research-environment/key-concepts/getting-started#03-Open-Notebooks'>open the notebook</a> again.</p>
+<p class='python'>If you edit and save the file that you import, reload the module to update its existing methods without restarting the Research Environment session. Reload the module after the saved version of the file is available to the notebook. To reload the module, pass it to the <code>importlib.reload</code> method and then import its methods again.</p>
+
+<div  class='python'>
+<div class="section-example-container">
+<pre class="python">import importlib
+import helpers
+
+# load the latest version of helpers.py
+importlib.reload(helpers)
+from helpers import add
+
+add(3, 4)</pre>
+</div></div>
+
+<p class='python'>The <code>importlib.reload</code> method keeps the methods that you remove or rename in the file, so the old names still import. To clear the old names, restart the Research Environment session. To restart the Research Environment, <a href='/docs/v2/research-environment/key-concepts/getting-started#05-Stop-Nodes'>stop the research node</a> and then <a href='/docs/v2/research-environment/key-concepts/getting-started#03-Open-Notebooks'>open the notebook</a> again.</p>
+
+<p class='python'>Python reuses the cached bytecode of a file when the file size and the modification time, to the second, don't change. If an edit keeps the file size and you save it within the same second as the cached version, the reload runs the old code. A restart keeps the cached bytecode. To load the edit, save the file again after one second and then reload the module. For more information about these limitations, see <a href='https://docs.python.org/3/library/importlib.html#importlib.reload' rel='nofollow' target='_blank'>importlib.reload</a> in the Python documentation.</p>
