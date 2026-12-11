@@ -30,6 +30,14 @@ $faqSchema = <<<'JSON'
         },
         {
             "@type": "Question",
+            "name": "Can I use the security reference fields to check whether a company was listed on a past date?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The financial statement and earnings values are as originally reported. The reference and classification fields hold Morningstar's current values on every past date. These fields include <code class=\"csharp\">SecurityReference.ShareClassStatus</code><code class=\"python\">security_reference.share_class_status</code>, <code class=\"csharp\">DelistingDate</code><code class=\"python\">delisting_date</code>, <code class=\"csharp\">DelistingReason</code><code class=\"python\">delisting_reason</code>, <code class=\"csharp\">IsPrimaryShare</code><code class=\"python\">is_primary_share</code>, <code class=\"csharp\">ExchangeId</code><code class=\"python\">exchange_id</code>, <code class=\"csharp\">CompanyReference.CompanyStatus</code><code class=\"python\">company_reference.company_status</code>, and the <code class=\"csharp\">AssetClassification</code><code class=\"python\">asset_classification</code> sector and industry codes. For example, a company that delisted in 2019 reads <code>D</code> (deactive) with its 2019 delisting date on its 2005 rows. For point-in-time membership, use the companies your filter function receives on each date. They include companies that delisted later. For listing, delisting, and ticker history, use the <a href=\"/docs/v2/writing-algorithms/datasets/quantconnect/us-equity-security-master\">US Equity Security Master</a> through <a href=\"/docs/v2/writing-algorithms/securities/asset-classes/us-equity/corporate-actions#05-Delistings\"><code>Delisting</code> events</a> and <a href=\"/docs/v2/writing-algorithms/securities/asset-classes/us-equity/corporate-actions#04-Symbol-Changes\"><code>SymbolChangedEvent</code> objects</a>."
+            }
+        },
+        {
+            "@type": "Question",
             "name": "Can I call AddEquity inside the universe filter function?",
             "acceptedAnswer": {
                 "@type": "Answer",
