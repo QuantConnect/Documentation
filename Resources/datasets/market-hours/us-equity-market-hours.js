@@ -1,7 +1,19 @@
 const DATA = {
   "Equity-usa-[*]": {
     "exchangeTimeZone": "America/New_York",
+    "sunday": [
+      {
+        "start": "21:00:00",
+        "end": "1.00:00:00",
+        "state": "overnight"
+      }
+    ],
     "monday": [
+      {
+        "start": "00:00:00",
+        "end": "04:00:00",
+        "state": "overnight"
+      },
       {
         "start": "04:00:00",
         "end": "09:30:00",
@@ -16,10 +28,20 @@ const DATA = {
         "start": "16:00:00",
         "end": "20:00:00",
         "state": "postmarket"
+      },
+      {
+        "start": "21:00:00",
+        "end": "1.00:00:00",
+        "state": "overnight"
       }
     ],
     "tuesday": [
       {
+        "start": "00:00:00",
+        "end": "04:00:00",
+        "state": "overnight"
+      },
+      {
         "start": "04:00:00",
         "end": "09:30:00",
         "state": "premarket"
@@ -33,10 +55,20 @@ const DATA = {
         "start": "16:00:00",
         "end": "20:00:00",
         "state": "postmarket"
+      },
+      {
+        "start": "21:00:00",
+        "end": "1.00:00:00",
+        "state": "overnight"
       }
     ],
     "wednesday": [
       {
+        "start": "00:00:00",
+        "end": "04:00:00",
+        "state": "overnight"
+      },
+      {
         "start": "04:00:00",
         "end": "09:30:00",
         "state": "premarket"
@@ -50,10 +82,20 @@ const DATA = {
         "start": "16:00:00",
         "end": "20:00:00",
         "state": "postmarket"
+      },
+      {
+        "start": "21:00:00",
+        "end": "1.00:00:00",
+        "state": "overnight"
       }
     ],
     "thursday": [
       {
+        "start": "00:00:00",
+        "end": "04:00:00",
+        "state": "overnight"
+      },
+      {
         "start": "04:00:00",
         "end": "09:30:00",
         "state": "premarket"
@@ -67,9 +109,19 @@ const DATA = {
         "start": "16:00:00",
         "end": "20:00:00",
         "state": "postmarket"
+      },
+      {
+        "start": "21:00:00",
+        "end": "1.00:00:00",
+        "state": "overnight"
       }
     ],
     "friday": [
+      {
+        "start": "00:00:00",
+        "end": "04:00:00",
+        "state": "overnight"
+      },
       {
         "start": "04:00:00",
         "end": "09:30:00",
