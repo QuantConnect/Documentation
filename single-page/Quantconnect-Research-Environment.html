@@ -884,7 +884,30 @@ add(3, 4)</pre>
    </div>
   </div>
   <p class="python">
-   If you adjust the file that you import, restart the Research Environment session to import the latest version of the file. To restart the Research Environment,
+   If you edit and save the file that you import, reload the module to update its existing methods without restarting the Research Environment session. Reload the module after the saved version of the file is available to the notebook. To reload the module, pass it to the
+   <code>
+    importlib.reload
+   </code>
+   method and then import its methods again.
+  </p>
+  <div class="python">
+   <div class="section-example-container">
+    <pre class="python">import importlib
+import helpers
+
+# load the latest version of helpers.py
+importlib.reload(helpers)
+from helpers import add
+
+add(3, 4)</pre>
+   </div>
+  </div>
+  <p class="python">
+   The
+   <code>
+    importlib.reload
+   </code>
+   method keeps the methods that you remove or rename in the file, so the old names still import. To clear the old names, restart the Research Environment session. To restart the Research Environment,
    <a href="#1.1">
     stop the research node
    </a>
@@ -892,7 +915,11 @@ add(3, 4)</pre>
    <a href="#1.1">
     open the notebook
    </a>
-   again.
+   again. For more information about the limits of a reload, see
+   <a href="https://docs.python.org/3/library/importlib.html#importlib.reload" rel="nofollow" target="_blank">
+    importlib.reload
+   </a>
+   in the Python documentation.
   </p>
  </body>
 </html>
@@ -5762,7 +5789,7 @@ var history = qb.History(
 <html>
  <body>
   <p>
-   By default, your security subscriptions only cover regular trading hours. To subscribe to pre and post-market trading hours for a specific asset, enable the
+   By default, your security subscriptions only cover regular trading hours. To also subscribe to the extended market hours of a specific asset, which are the sessions outside regular trading hours, enable the
    <code class="csharp">
     extendedMarketHours
    </code>
@@ -45072,7 +45099,7 @@ max_files = qb.object_store.max_files</pre>
    <a href="https://www.quantconnect.com/docs/v2//cloud-platform/object-store#07-Edit-Storage-Plan">
     edit your storage plan
    </a>
-   .
+   . The new plan applies to backtests, research sessions, and live deployments that start after the change. A running live algorithm or research session keeps the quota it started with until you redeploy the algorithm or restart the session.
   </p>
  </body>
 </html>
