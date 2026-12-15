@@ -16,17 +16,8 @@
 </p>
 
 <?
-$snapshot = json_decode(file_get_contents('https://cdn.quantconnect.com/mcp/mcp-snapshot.json'), true);
-if (empty($snapshot['tools'])) {
-    return;
-}
-$tools = [];
-foreach ($snapshot['tools'] as $tool) {
-    $tools[$tool['name']] = $tool['description'];
-}
-
 // Agent-only tools the MCP server doesn't expose.
-$tools += [
+$extraTools = [
     'read_project_nodes' => 'Read the available and selected nodes of a project.',
     'initialize_project' => 'Initialize a project from a template.',
     'abort_optimization' => 'Abort an optimization.',
@@ -42,9 +33,8 @@ $tools += [
     'financial_data_news_articles' => 'Fetch recent financial news articles.',
     'fetch_url' => 'Fetch the content of a web page given its URL.',
 ];
-
-// First match wins, so new tools land in a section without a code change.
-$sections = [
+$toolSections = [
+    'Files And Projects' => null,
     'Backtest' => '/backtest/',
     'Optimization' => '/optimization/',
     'Research' => '/^jupyter_/',
@@ -54,30 +44,6 @@ $sections = [
     'Notifications' => '/_notification$/',
     'Data' => '/dataset|^financial_data_|^fetch_url$/',
     'Documentation And Skills' => '/docs|lean_api|skill/',
-    'Files And Projects' => '/./',
 ];
-
-$grouped = array_fill_keys(array_keys($sections), []);
-foreach ($tools as $name => $description) {
-    foreach ($sections as $section => $pattern) {
-        if (preg_match($pattern, $name)) {
-            $grouped[$section][$name] = $description;
-            break;
-        }
-    }
-}
-
-// The catch-all section matches last but displays first.
-$grouped = ['Files And Projects' => $grouped['Files And Projects']] + $grouped;
-
-foreach ($grouped as $section => $sectionTools) {
-    if (empty($sectionTools)) {
-        continue;
-    }
-    echo "<h4>$section</h4>\n<ul>\n";
-    foreach ($sectionTools as $name => $description) {
-        echo "  <li><code>$name</code> - " . htmlspecialchars($description) . "</li>\n";
-    }
-    echo "</ul>\n\n";
-}
+include(DOCS_RESOURCES."/mcp/tools.php");
 ?>
