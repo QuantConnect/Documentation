@@ -6,8 +6,9 @@
 
 <p>
     Before pushing a local project, the CLI checks if a cloud project with the same path already exists.
+    When you push the current working directory, the CLI computes its path relative to the directory containing <span class="public-file-name">lean.json</span>.
     If an unlinked cloud project already uses that path, the cloud assigns a numbered name and the CLI renames the local directory to match.
-    When you push the current working directory, the CLI keeps the local directory unchanged and stores the cloud-assigned name in <span class="public-file-name">config.json</span>.
+    For the current working directory, if the cloud assigns a different name, the CLI keeps the directory unchanged and saves <code>cloud-assigned-name</code> in <span class="public-file-name">config.json</span>.
     If the cloud project doesn't exist yet, the CLI creates it and pushes the local project contents to it.
 </p>
 
@@ -15,5 +16,10 @@
     When you push a linked project, the CLI deletes cloud files that lack a local counterpart.
     The <a href="/docs/v2/lean-cli/projects/configuration#02-Properties">configuration values of your local project</a> overwrite the configuration values of the cloud version.
     If you rename the project locally or in the cloud before pushing, the CLI renames the cloud project to match the local project.
-    When <span class="public-file-name">config.json</span> contains <code>cloud-assigned-name</code>, pushing retains the cloud name until you rename the local directory or run <code>lean cloud pull</code>.
+</p>
+
+<p>
+    When <span class="public-file-name">config.json</span> stores <code>cloud-assigned-name</code>, the CLI retains the cloud name if the computed path still matches <code>local-name</code>.
+    If a local rename or a different working directory changes the computed path, the CLI renames the cloud project and clears <code>cloud-assigned-name</code>.
+    When you run <code>lean cloud pull</code>, the CLI also clears <code>cloud-assigned-name</code>.
 </p>
