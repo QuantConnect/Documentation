@@ -134,7 +134,7 @@ def on_data(self, slice: Slice) -&gt; None:
     # Override the default order properties
     order_properties = BinanceOrderProperties()
     order_properties.time_in_force = TimeInForce.GOOD_TIL_CANCELED
-    order_properties.post_only = True
+    order_properties.post_only = False
     self.limit_order(self._symbol, quantity, limit_price, order_properties=order_properties)
 
     order_properties = BinanceOrderProperties()
