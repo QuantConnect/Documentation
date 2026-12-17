@@ -7,7 +7,7 @@
 <p>IB supports FA accounts for Trading Firm and Institution organizations. FA accounts enable certified professionals to use a single trading algorithm to manage several client accounts. If your account code starts with F, FA, or I, then you have an FA account. For more information about FA accounts, see <a href="/docs/v2/writing-algorithms/trading-and-orders/financial-advisors">Financial Advisors</a>.</p>
 
 <h4>Create an Account</h4>
-<p>You need to open an IBKR Pro account to deploy algorithms with IB. The IB API does not support IBKR Lite accounts. To create an IB account, see the <a rel="nofollow" target="_blank" href="https://gdcdyn.interactivebrokers.com/en/index.php?f=4695">Open an Account</a> page on the IB website.</p>
+<p>You need to open an IBKR Pro account to deploy algorithms with IB. The IB API does not support IBKR Lite accounts. To create an IB account, see the <a rel="nofollow" target="_blank" href="https://qnt.co/interactive-brokers">Open an Account</a> page on the IB website.</p>
 
 <p>You need to activate IBKR Mobile Authentication (IB Key) to deploy live algorithms with your brokerage account. After you open your account, follow the <a rel="nofollow" target="_blank" href="https://ibkr.info/node/2260">installation and activation instructions</a> on the IB website.</p>
 
