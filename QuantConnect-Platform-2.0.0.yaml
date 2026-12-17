@@ -903,6 +903,13 @@ paths:
         - 99 API Reference
         - 13 Lean Version
       summary: Returns a list of lean versions with basic information for each version.
+      requestBody:
+        description: Request body to read the LEAN versions.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReadLeanVersionsRequest'
+        required: false
       responses:
         "200":
           description: List of LEAN versions.
@@ -5501,6 +5508,20 @@ components:
           type: string
           description: The insight's tag containing additional information.
       description: Insight struct for emitting new prediction.
+    ReadLeanVersionsRequest:
+      type: object
+      properties:
+        projectId:
+          type: integer
+          examples:
+            - 23456789
+          description: Id of the project to get the LEAN versions for. If you provide it and the project follows the master branch, the response reflects the master release that the project runs. If you omit it, the response contains the newest public build of each branch.
+        organizationId:
+          type: string
+          examples:
+            - 5cad178b20a1d52567b534553413b691
+          description: Id of the Trading Firm or Institution organization to get the LEAN versions for. If you provide it, the response includes the supported historical versions and the branches of the organization.
+      description: Request to get the LEAN versions. All the properties are optional.
     LeanVersionsResponse:
       type: object
       properties:
