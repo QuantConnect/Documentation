@@ -500,7 +500,7 @@ Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/projects/package-envi
 
 ### Which version of LEAN runs my algorithm?
 
-By default, the latest master branch of LEAN runs your backtests, research notebooks, and live algorithms, because it includes all bug fixes. Trading Firm and Institution organizations can select an older or custom branch per project in the **LEAN Engine** field. New projects use the master branch.
+By default, the master branch of LEAN runs your backtests, research notebooks, and live algorithms. New releases roll out in stages. The Free tier runs the newest public release, Quant Researcher runs one release behind, and Team, Trading Firm, and Institution run two releases behind by default. To see the version that runs your project, check the `Lean Version` in the compile log. Trading Firm and Institution organizations can select an older or custom branch per project in the **LEAN Engine** field. New projects use the master branch.
 
 Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/projects/lean-engine-versions>
 
