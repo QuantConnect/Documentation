@@ -187,7 +187,9 @@ def on_data(self, slice: Slice) -&gt; None:
     order_properties.time_in_force = TimeInForce.DAY
     self.limit_order(self._symbol, quantity, limit_price, order_properties=order_properties)
 
+    order_properties = AlpacaOrderProperties()
     order_properties.outside_regular_trading_hours = True
+    order_properties.time_in_force = TimeInForce.DAY
     self.limit_order(self._symbol, quantity, limit_price, order_properties=order_properties)</pre>
 </div>
 <? } ?>
