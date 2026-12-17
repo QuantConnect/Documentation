@@ -1694,7 +1694,7 @@ Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/object-store>
 
 ### What is the .assistant folder in my Object Store?
 
-The `.assistant` folder is a reserved folder that QuantConnect AI agents read. Its `skills`, `memories`, and `templates` subfolders hold the instructions, per-project facts, and project scaffolds for your organization. The files are shared across the organization.
+The `.assistant` folder is a reserved folder that QuantConnect AI agents read. Its `skills`, `memories`, and `templates` subfolders hold the instructions, per-user facts, and project scaffolds for your organization. The files are shared across the organization.
 
 Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/object-store>
 
