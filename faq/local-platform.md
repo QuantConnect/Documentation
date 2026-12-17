@@ -148,7 +148,7 @@ Docs: <https://www.quantconnect.com/docs/v2/local-platform/development-environme
 
 ### How do I log in to Local Platform?
 
-Log in to the Algorithm Lab, start Docker Desktop, and open VS Code. Click the QuantConnect icon, click **Login to QuantConnect** in the Initialization Checklist panel, and then click **Grant Access**. The checklist also confirms the LEAN CLI is installed and Docker is running.
+You must be a member of an organization on the Quant Researcher tier or above. Log in to the Algorithm Lab, start Docker Desktop, and open VS Code. Click the QuantConnect icon, click **Login to QuantConnect** in the Initialization Checklist panel, and then click **Grant Access**. The checklist also confirms the LEAN CLI is installed and Docker is running.
 
 Docs: <https://www.quantconnect.com/docs/v2/local-platform/development-environment/authentication>
 
