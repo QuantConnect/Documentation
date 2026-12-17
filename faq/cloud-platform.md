@@ -1768,7 +1768,7 @@ Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/community/profile>
 
 ### How do I get my API token and user Id?
 
-Open yourUsername > My Account, and in the Security section, click Request Email With Token and Your User-Id for API Requests. QuantConnect emails you your user Id and API token.
+You must be a member of an organization on the Quant Researcher tier or above. Open yourUsername > My Account, and in the Security section, click Request Email With Token and Your User-Id for API Requests. QuantConnect emails you your user Id and API token.
 
 Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/community/profile>
 
