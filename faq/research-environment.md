@@ -86,7 +86,7 @@ Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/research/deployment>
 
 ### How do I set the date range for history requests in QuantBook?
 
-The start date of your `QuantBook` sets the latest date of data that history requests return. By default, the start date is the current day. To analyze an earlier date, call `qb.set_start_date` (`SetStartDate`). Keep the end date later than the start date.
+The start date of your `QuantBook` sets the latest date of data that history requests return. By default, the start date is the current day if you create the `QuantBook` at or after 9 AM Eastern Time (ET), or the previous day if you create it before then. To analyze an earlier date, or to use the current day before 9 AM ET, call `qb.set_start_date` (`SetStartDate`). Keep the end date later than the start date.
 
 Docs: <https://www.quantconnect.com/docs/v2/research-environment/initialization>
 
