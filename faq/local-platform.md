@@ -24,7 +24,7 @@ Docs: <https://www.quantconnect.com/docs/v2/local-platform/development-environme
 
 ### Which organization tier do I need for Local Platform features?
 
-Each of the five organization tiers has its own set of Local Platform features. Anonymous projects, which never sync to QuantConnect Cloud, require the Institution tier. Offline use for up to 24 hours requires the Trading Firm or Institution tier. You can change your organization tier at any time.
+Local Platform requires an organization on a paid tier, which is Quant Researcher or above. Each paid tier has its own set of Local Platform features. Anonymous projects, which never sync to QuantConnect Cloud, require the Institution tier. Offline use for up to 24 hours requires the Trading Firm or Institution tier. You can change your organization tier at any time.
 
 Docs: <https://www.quantconnect.com/docs/v2/local-platform/key-concepts/features>
 
