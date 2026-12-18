@@ -27,6 +27,7 @@
     <li><a href="/docs/v2/writing-algorithms/key-concepts/glossary#16-information-ratio">Information Ratio</a></li>
     <li><a href="/docs/v2/writing-algorithms/key-concepts/glossary#37-Treynor-ratio">Treynor Ratio</a></li>
     <li><a href="/docs/v2/writing-algorithms/key-concepts/glossary#08-capacity">Estimated Strategy Capacity</a></li>
+    <li>Benchmark Correlation</li>
 </ul>
 
 <p>Some of the preceding statistics are sampled throughout the backtest to produce a time series of rolling statistics. The time series are displayed in the Rolling Statistics table.</p>
