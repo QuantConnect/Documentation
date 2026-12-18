@@ -35,7 +35,7 @@
   </tr>
   <tr>
     <td>Sortino ratio</td>
-    <td><?=getGlossaryDefinition('Sortino ratio')?></td>
+    <td>A measure of the risk-adjusted return, like the <a href='/docs/v2/writing-algorithms/key-concepts/glossary#30-Sharpe-ratio'>Sharpe ratio</a>. The <a href='/docs/v2/writing-algorithms/key-concepts/glossary#31-Sortino-ratio'>Sortino ratio</a> only counts negative returns as risk.</td>
   </tr>
   <tr>
     <td>Total Return</td>
@@ -43,7 +43,7 @@
   </tr>
   <tr>
     <td>Benchmark correlation</td>
-    <td>The <a href='/docs/v2/writing-algorithms/key-concepts/glossary#24-Pearson-correlation'>Pearson correlation</a> between the daily returns of the algorithm and the benchmark.</td>
+    <td>The <a href='/docs/v2/writing-algorithms/key-concepts/glossary#24-Pearson-correlation'>Pearson correlation</a> between the daily returns of the algorithm and the benchmark. The value is 0 when either return series is constant or has fewer than two values.</td>
   </tr>
 </tbody>
 </table>

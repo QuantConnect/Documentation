@@ -1,6 +1,6 @@
 <? include(DOCS_RESOURCES."/algorithm-results/runtime-statistics-table.php"); ?>
 
-<p>In backtests, LEAN also sets the following runtime statistics:</p>
+<p>In backtests, LEAN also adds the following runtime statistics to the results:</p>
 
 <table class='qc-table table'>
   <thead>
@@ -16,7 +16,7 @@
   </tr>
   <tr>
     <td>Benchmark Correlation</td>
-    <td>The <a href='/docs/v2/writing-algorithms/key-concepts/glossary#24-Pearson-correlation'>Pearson correlation</a> between the daily returns of the algorithm and the benchmark.</td>
+    <td>The <a href='/docs/v2/writing-algorithms/key-concepts/glossary#24-Pearson-correlation'>Pearson correlation</a> between the daily returns of the algorithm and the benchmark. The value is 0 when either return series is constant or has fewer than two values.</td>
   </tr>
   <tr>
     <td>Compounding Annual Return</td>
@@ -32,7 +32,7 @@
   </tr>
   <tr>
     <td>Sortino Ratio</td>
-    <td><?=getGlossaryDefinition('Sortino ratio')?></td>
+    <td>A measure of the risk-adjusted return, like the <a href='/docs/v2/writing-algorithms/key-concepts/glossary#30-Sharpe-ratio'>Sharpe ratio</a>. The <a href='/docs/v2/writing-algorithms/key-concepts/glossary#31-Sortino-ratio'>Sortino ratio</a> only counts negative returns as risk.</td>
   </tr>
 </tbody>
 </table>
