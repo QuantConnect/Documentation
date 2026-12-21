@@ -167,8 +167,10 @@ Page: https://www.quantconnect.com/datasets/quiver-quantitative-cnbc-trading/pri
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | CNBC Trading by Quiver Quantitative | Cloud Access | $20/mo / 4 Users at $5 Each | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | yes |  | yes |
 | CNBC Trading Downloads by Quiver Quantitative | On Premise Download | 10 QCC/file |  |  |  |  |  | yes | yes |
-| CNBC Trading Universe by Quiver Quantitative | Short Description | $0/mo |  |  |  |  | yes |  | yes |
+| CNBC Trading Universe by Quiver Quantitative | Short Description | $5/mo | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | yes |  | yes |
 | CNBC Trading Universe Downloads by Quiver Quantitative | Short Description | 10 QCC/file |  |  |  |  |  | yes | yes |
+
+The Pricing page catalog carries no per-tier price for CNBC Trading Universe by Quiver Quantitative; every tier column shows the price quoted to the generating organization.
 
 ## Coinbase Crypto Price Data (CoinAPI)
 
@@ -216,8 +218,10 @@ Page: https://www.quantconnect.com/datasets/quiver-quantitative-corporate-lobbyi
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Corporate Lobbying by Quiver Quantitative | Cloud Access | $20/mo / 4 Users at $5 Each | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | yes |  | yes |
 | Corporate Lobbying Downloads by Quiver Quantitative | On Premise Download | 10 QCC/file |  |  |  |  |  | yes | yes |
-| Corporate Lobbying Universe by Quiver Quantitative | Short Description | $0/mo |  |  |  |  | yes |  | yes |
+| Corporate Lobbying Universe by Quiver Quantitative | Short Description | $5/mo | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | yes |  | yes |
 | Corporate Lobbying Universe Downloads by Quiver Quantitative | Short Description | 10 QCC/file |  |  |  |  |  | yes | yes |
+
+The Pricing page catalog carries no per-tier price for Corporate Lobbying Universe by Quiver Quantitative; every tier column shows the price quoted to the generating organization.
 
 ## Cross Asset Model (ExtractAlpha)
 
@@ -326,10 +330,12 @@ Page: https://www.quantconnect.com/datasets/quiver-quantitative-insider-trading/
 
 | SKU | Kind | Price | Quant Researcher | Team | Trading Firm | Institution | Cloud | CLI | Buyable |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Insider Trading by Quiver Quantitative | Cloud Access | Free | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | yes |  |  |
+| Insider Trading by Quiver Quantitative | Cloud Access | $20/mo / 4 Users at $5 Each | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | yes |  | yes |
 | Insider Trading Downloads by Quiver Quantitative | On Premise Download | 10 QCC/file |  |  |  |  |  | yes | yes |
-| Insider Trading Universe by Quiver Quantitative | Short Description | $0/mo |  |  |  |  | yes |  | yes |
+| Insider Trading Universe by Quiver Quantitative | Short Description | $5/mo | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | yes |  | yes |
 | Insider Trading Universe Downloads by Quiver Quantitative | Short Description | 10 QCC/file |  |  |  |  |  | yes | yes |
+
+The Pricing page catalog carries no per-tier price for Insider Trading Universe by Quiver Quantitative; every tier column shows the price quoted to the generating organization.
 
 ## International Future Universe (QuantConnect)
 
@@ -745,8 +751,10 @@ Page: https://www.quantconnect.com/datasets/quiver-quantitative-us-government-co
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | US Government Contracts by Quiver Quantitative | Cloud Access | $20/mo / 4 Users at $5 Each | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | yes |  | yes |
 | US Government Contracts Downloads by Quiver Quantitative | On Premise Download | 10 QCC/file |  |  |  |  |  | yes | yes |
-| US Government Contracts Download by Quiver Quantitative | Short Description | $0/mo |  |  |  |  | yes |  | yes |
+| US Government Contracts Download by Quiver Quantitative | Short Description | $5/mo | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | $5/mo, $55/yr | yes |  | yes |
 | US Government Contracts Universe Downloads by Quiver Quantitative | Short Description | 10 QCC/file |  |  |  |  |  | yes | yes |
+
+The Pricing page catalog carries no per-tier price for US Government Contracts Download by Quiver Quantitative; every tier column shows the price quoted to the generating organization.
 
 ## US Index Option Universe (QuantConnect)
 

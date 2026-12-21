@@ -37,7 +37,7 @@ for (universe_symbol, time), fundamentals in series_history.items():
 </div>
 
 <h4>Historical Data in the Research Environment</h4>
-<p>To get historical data in the Research Environment, call any of the preceding methods or call the <code class="csharp">UniverseHistory</code><code class="python">universe_history</code> method with the <code>Universe</code> object, a start date, and an end date. This method returns the filtered universe. If there is no data in the period you request, the history result is empty.</p>
+<p>To get historical data in the Research Environment, call any of the preceding methods or call the <code class="csharp">UniverseHistory</code><code class="python">universe_history</code> method with the <code>Universe</code> object, a start date, and an end date. This method returns the filtered universe. Alternatively, call the <code class="csharp">GetFundamental</code><code class="python">get_fundamental</code> method with the Equity <code>Symbol</code>, a <code>Fundamental</code> property, a start date, and an end date. If there is no data in the period you request, the history result is empty.</p>
 
 <div class="section-example-container">
 <pre class="python"># DataFrame object where the columns are the Fundamental attributes
@@ -49,8 +49,8 @@ for (universe_symbol, time), fundamentals in universe_history.items():
     for fundamental in fundamentals:
         print(f"{fundamental.symbol} market cap at {fundamental.end_time}: {fundamental.market_cap}")
 
-# DataFrame of the Fundamental attributes of a single Equity
-history = qb.history(Fundamental, symbol, datetime(2021, 1, 1), datetime(2021, 7, 1), flatten=True)</pre>
+# DataFrame of a single Fundamental attribute
+history = qb.get_fundamental(symbol, "ValuationRatios.pe_ratios", datetime(2021, 1, 1), datetime(2021, 7, 1))</pre>
 <pre class="csharp">var universeHistory = qb.UniverseHistory(universe, qb.Time.AddDays(-30), qb.Time);
 foreach (var fundamentals in universeHistory)
 {
@@ -60,8 +60,7 @@ foreach (var fundamentals in universeHistory)
     }
 }
 
-// Fundamental objects of a single Equity
-var history = qb.History&lt;Fundamental&gt;(symbol, new DateTime(2021, 1, 1), new DateTime(2021, 7, 1));</pre>
+var history = qb.GetFundamental(symbol, "ValuationRatios.PERatios", new DateTime(2021, 1, 1), new DateTime(2021, 7, 1));</pre>
 </div>
 
 <p>For more information about historical US Equity fundamental data, see <a href="/docs/v2/research-environment/datasets/equity-fundamental-data">Equity Fundamental Data</a>.</p>
