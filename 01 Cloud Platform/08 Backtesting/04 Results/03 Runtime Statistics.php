@@ -1,6 +1,6 @@
 <p>The banner at the top of the backtest results page displays the runtime statistics of your backtest.</p>
 
-<img class='docs-image' src="https://cdn.quantconnect.com/i/tu/runtime-statistics-live-1.png" alt="Backtest runtime statistics">
+<img class='docs-image' src="https://cdn.quantconnect.com/i/tu/runtime-statistics-backtest-1.png" alt="Backtest runtime statistics">
 
 <p>The following table describes the statistics in the banner:</p>
 <?php include(DOCS_RESOURCES."/glossary.php"); ?>
