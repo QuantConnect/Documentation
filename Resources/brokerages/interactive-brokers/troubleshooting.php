@@ -55,7 +55,7 @@
                 You haven't replied to the two factor authentication requests. 
                 The code card authentication ("Challenge") is triggered when you don't reply to the IB mobile 2FA requests.
                 Ensure your IB Key device has sufficient battery for the time you expect to receive the notification. 
-                If you don't receive a notification, see <a rel='nofollow' target='_blank' href='https://ibkr.info/article/3234'>I am not receiving IBKR Mobile notifications</a> on the IB website.
+                If you don't receive a notification, see <a rel='nofollow' target='_blank' href='https://www.ibkrguides.com/kb/en-us/article-3234.htm'>I am not receiving IBKR Mobile notifications</a> on the IB website.
             </td>
         </tr>
         <tr>
