@@ -884,7 +884,30 @@ add(3, 4)</pre>
    </div>
   </div>
   <p class="python">
-   If you adjust the file that you import, restart the Research Environment session to import the latest version of the file. To restart the Research Environment,
+   If you edit and save the file that you import, reload the module to update its existing methods without restarting the Research Environment session. Reload the module after the saved version of the file is available to the notebook. To reload the module, pass it to the
+   <code>
+    importlib.reload
+   </code>
+   method and then import its methods again.
+  </p>
+  <div class="python">
+   <div class="section-example-container">
+    <pre class="python">import importlib
+import helpers
+
+# load the latest version of helpers.py
+importlib.reload(helpers)
+from helpers import add
+
+add(3, 4)</pre>
+   </div>
+  </div>
+  <p class="python">
+   The
+   <code>
+    importlib.reload
+   </code>
+   method keeps the methods that you remove or rename in the file, so the old names still import. To clear the old names, restart the Research Environment session. To restart the Research Environment,
    <a href="#1.1">
     stop the research node
    </a>
@@ -892,7 +915,11 @@ add(3, 4)</pre>
    <a href="#1.1">
     open the notebook
    </a>
-   again.
+   again. For more information about the limits of a reload, see
+   <a href="https://docs.python.org/3/library/importlib.html#importlib.reload" rel="nofollow" target="_blank">
+    importlib.reload
+   </a>
+   in the Python documentation.
   </p>
  </body>
 </html>
@@ -993,7 +1020,11 @@ using Deedle;</pre>
    <a href="#3.1">
     history requests
    </a>
-   . By default, the start date is the current day. To change the start date, call the
+   . Requests return data up to midnight at the start of this date, even if you pass a later end date. If you create the
+   <code>
+    QuantBook
+   </code>
+   at or after 9 AM Eastern Time (ET), the default start date is the current day. If you create it before 9 AM ET, the default is the previous day, and it doesn't change after 9 AM ET. To change the start date, or to set it to the current day before 9 AM ET, call the
    <code class="csharp">
     SetStartDate
    </code>
@@ -1011,7 +1042,7 @@ using Deedle;</pre>
    <code>
     QuantBook
    </code>
-   should be greater than the start date. By default, the start date is the current day. To change the end date, call the
+   should be greater than the start date. By default, the end date is the previous day. To change the end date, call the
    <code class="csharp">
     SetEndDate
    </code>
@@ -5762,7 +5793,7 @@ var history = qb.History(
 <html>
  <body>
   <p>
-   By default, your security subscriptions only cover regular trading hours. To subscribe to pre and post-market trading hours for a specific asset, enable the
+   By default, your security subscriptions only cover regular trading hours. To also subscribe to the extended market hours of a specific asset, which are the sessions outside regular trading hours, enable the
    <code class="csharp">
     extendedMarketHours
    </code>
@@ -5813,7 +5844,18 @@ var history = qb.History(
 <html>
  <body>
   <p>
-   In the Research Environment, all the historical data is directly available. In backtesting, you can only access the data that is at or before the algorithm time. If you make a history request for the previous 10 days of data in the Research Environment, you get the previous 10 days of data from today's date. If you request the same data in a backtest, you get the previous 10 days of data from the algorithm time.
+   In the Research Environment, all the historical data is directly available. In backtesting, you can only access the data that is at or before the algorithm time. If you request the previous 10 days of data in the Research Environment, you get the 10 days before the
+   <a href="#2">
+    start date of your
+    <code>
+     QuantBook
+    </code>
+   </a>
+   . The default start date is the current day, or the previous day if you create the
+   <code>
+    QuantBook
+   </code>
+   before 9 AM Eastern Time (ET). If you request the same data in a backtest, you get the previous 10 days of data from the algorithm time.
   </p>
  </body>
 </html>
@@ -40940,11 +40982,22 @@ universe = qb.add_universe(filter_function)</pre>
     <pre class="python">universe_history = qb.universe_history(universe, datetime(2023, 11, 6), datetime(2023, 11, 13))</pre>
    </div>
    <p>
-    The end date arguments is optional. If you omit it, the method returns
+    The end date argument is optional. If you omit it, the method returns
     <code>
      Fundamental
     </code>
-    data between the start date and the current day.
+    data between the start date and the current day. The data always ends at or before the
+    <a href="#2">
+     start date of your
+     <code>
+      QuantBook
+     </code>
+    </a>
+    . The default start date is the previous day if you create the
+    <code>
+     QuantBook
+    </code>
+    before 9 AM Eastern Time (ET).
    </p>
    <p class="python">
     The
@@ -41115,11 +41168,22 @@ universe = qb.add_universe(qb.universe.etf('SPY', universe_filter_func=select_as
     <pre class="python">universe_history = qb.universe_history(universe, datetime(2025, 11, 6), datetime(2025, 11, 11))</pre>
    </div>
    <p>
-    The end date arguments is optional. If you omit it, the method returns
+    The end date argument is optional. If you omit it, the method returns
     <code>
      ETFConstituentUniverse
     </code>
-    data between the start date and the current day.
+    data between the start date and the current day. The data always ends at or before the
+    <a href="#2">
+     start date of your
+     <code>
+      QuantBook
+     </code>
+    </a>
+    . The default start date is the previous day if you create the
+    <code>
+     QuantBook
+    </code>
+    before 9 AM Eastern Time (ET).
    </p>
    <p class="python">
     The
@@ -45072,7 +45136,7 @@ max_files = qb.object_store.max_files</pre>
    <a href="https://www.quantconnect.com/docs/v2//cloud-platform/object-store#07-Edit-Storage-Plan">
     edit your storage plan
    </a>
-   .
+   . The new plan applies to backtests, research sessions, and live deployments that start after the change. A running live algorithm or research session keeps the quota it started with until you redeploy the algorithm or restart the session.
   </p>
  </body>
 </html>
@@ -45844,7 +45908,7 @@ foreach (var row in buyOrders)
    <a href="https://www.quantconnect.com/docs/v2//ai-assistance/agents#16-Custom-Templates">
     templates
    </a>
-   that let the agents apply your own expertise, remember each project's context, and start new projects from your own scaffolds.
+   that let the agents apply your own expertise, remember each member's context, and start new projects from your own scaffolds.
   </p>
   <p>
    The
@@ -45882,11 +45946,11 @@ foreach (var row in buyOrders)
       </span>
      </td>
      <td>
-      Facts the agents remember about each project, in one
+      Facts the agents remember for each member across projects, in one
       <span class="public-file-name">
-       &lt;project_id&gt; / memory.md
+       &lt;user_id&gt; / memory.md
       </span>
-      file per project.
+      file per member.
      </td>
     </tr>
     <tr>
