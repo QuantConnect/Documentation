@@ -8,7 +8,7 @@ The plan cards on the Pricing page. A pack is a suggested setup, not a fixed pla
 
 | Pack | Contents | Monthly | Yearly | Seats | Seat limit note |
 | --- | --- | --- | --- | --- | --- |
-| Researcher Pack | 1 x Researcher Seat, 1 x R1-4, 1 x B2-8, 1 x L-MICRO, 1 x A1-1, 1 x Bronze Support (free) | $84 | $844 | 1-1 | The research tier is limited to 1-seat as it does not include project collaboration. |
+| Researcher Pack | 1 x Researcher Seat, 1 x R1-4, 1 x B2-8, 1 x L-MICRO, 1 x Bronze Support (free) | $74 | $744 | 1-1 | The research tier is limited to 1-seat as it does not include project collaboration. |
 | Team Pack | 2 x Team Seat, 1 x R2-8, 1 x B4-12, 1 x L1-1, 1 x A1-1, 2 x Bronze Support (free) | $192 | $1,920 | 2-10 | The Team tier is limited to 10-seats. Check out the Trading Firm plan if you need more |
 | Trading Firm Pack | 2 x Trading Firm Seat, 1 x R4-12, 2 x B4-12, 1 x L1-1, 1 x A4-12, 1 x Silver Support, 1 x Bronze Support (free) | $528 | $5,280 | 2-no limit |  |
 | Institution Pack | 5 x Institution Seat, 3 x R8-16, 4 x B4-12, 4 x L1-2, 1 x A4-12, 1 x Gold Support, 4 x Bronze Support (free) | $1,656 | $16,560 | 5-no limit |  |
@@ -19,7 +19,7 @@ One seat per member. The seat type sets the organization tier.
 
 | Item | CPU / RAM / storage | Monthly | Yearly | Billed | Min-max | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| Researcher Seat | - | $10 | $100 | monthly & yearly | 1-1 | Unleash your algorithm development with Prime. |
+| Researcher Seat | - | $24 | $240 | monthly & yearly | 1-1 | Unleash your algorithm development with Prime. |
 | Team Seat | - | $24 | $240 | monthly & yearly | 2-10 | Unleash your algorithm development with Prime. |
 | Trading Firm Seat | - | $48 | $480 | monthly & yearly | 2-no limit | Unrestricted access and power for the professional user. |
 | Institution Seat | - | $96 | $960 | monthly & yearly | 5-no limit |  |

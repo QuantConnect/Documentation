@@ -132,7 +132,13 @@ Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/organizations/resourc
 
 ### What does the Free tier include?
 
-The Free tier gives you cloud access to the datasets in the Dataset Market at minute to daily resolution for backtests and research. It includes one backtesting node, one research node, the IDE autocomplete and debugger, and the report generator. The Free tier has no live trading node quota.
+The Free tier gives you cloud access to the datasets in the Dataset Market at minute to daily resolution for backtests and research. It includes one backtesting node, one research node, the A-MICRO agent node for Mia and the remote MCP server, the IDE autocomplete and debugger, and the report generator. The Free tier has no live trading node quota.
+
+Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/organizations/tier-features#02-Free-Tier>
+
+### Why does the Free tier charge $1?
+
+The Free tier requires a one-time $1 charge, which verifies your identity and limits abuse by automated agents. The $1 becomes QuantConnect Credit (QCC) and grants $9 more, so your organization starts with $10 of Welcome to QC introductory credit. Each backtest on the free B-MICRO node and each research session on the free R-MICRO node costs 25 QCC ($0.25), so the credit covers 40 of them. In 2027, we'll review whether we can bring back a completely free tier as AI identities become easier to verify and malicious AI activity declines.
 
 Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/organizations/tier-features#02-Free-Tier>
 
@@ -162,7 +168,7 @@ Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/organizations/tier-fe
 
 ### Why does my backtest wait 20 seconds before it starts?
 
-The free B-MICRO backtesting node in your first organization adds a 20-second delay when it launches a backtest. It also caps usage at 200 backtests per day. Both restrictions go away when you upgrade to a paid tier and add a new backtesting node.
+The free B-MICRO backtesting node in your first organization adds a 20-second delay when it launches a backtest. It also caps usage at 200 backtests per day, and each backtest costs 25 QCC ($0.25), deducted when it launches. These restrictions go away when you upgrade to a paid tier and add a new backtesting node.
 
 Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/organizations/resources#02-Backtesting-Nodes>
 
@@ -294,7 +300,7 @@ Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/organizations/billing
 
 ### What is QuantConnect Credit (QCC) used for?
 
-QCC enables micropayments on QuantConnect, at a rate of 1 QCC = $0.01 USD. You spend it on parameter optimizations, dataset downloads, forum rewards, and live notification overages. Your organization owns the QCC balance, so every member can spend it.
+QCC enables micropayments on QuantConnect, at a rate of 1 QCC = $0.01 USD. You spend it on backtests on the free B-MICRO node and research sessions on the free R-MICRO node (25 QCC each), parameter optimizations, dataset downloads, forum rewards, and live notification overages. Your organization owns the QCC balance, so every member can spend it.
 
 Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/organizations/credit#01-Introduction>
 
@@ -346,7 +352,7 @@ Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/projects/getting-star
 
 ### Why do I get "No coding session available" when I open a project?
 
-Each open project uses a coding session, and your tier sets how many you can have at once. Free users get one session across all their free organizations, while paid tiers allow 2 to 16 per account in each organization. Logging out doesn't stop a session, so stop unused ones from the Projects page.
+Each open project uses a coding session, and your tier sets how many you can have at once. Free users get one session across all their free organizations, and each one stops 1 hour after it starts, while paid tiers allow 2 to 16 per account in each organization. Logging out doesn't stop a session, so stop unused ones from the Projects page.
 
 Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/projects/code-sessions#03-Code-Session-Quotas>
 
@@ -532,7 +538,7 @@ Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/research/deployment#0
 
 ### Which research node do I get for free?
 
-Your first organization includes one free R-MICRO research node. When you subscribe to a paid research node in that organization, the paid node replaces it. GPU research nodes are shared among up to three members.
+Your first organization includes one free R-MICRO research node. Each session on it costs 25 QCC ($0.25), deducted when it starts, and stops 1 hour after it starts. When you subscribe to a paid research node in that organization, the paid node replaces it. GPU research nodes are shared among up to three members.
 
 Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/research/deployment#02-Resources>
 
