@@ -323,12 +323,6 @@ The remote MCP server URL is `https://www.quantconnect.com/api/v2/mcp`. Add it t
 
 Docs: <https://www.quantconnect.com/docs/v2/ai-assistance/mcp-server/claude-code>
 
-### Why does the MCP server say it requires a dedicated Assistant node?
-
-The remote MCP server requires a paid agent node, such as an A1-1, A4-12, or A16-32 node. If your organization only has the free A-MICRO agent node, the server returns this error. To resolve it, add a paid agent node to your organization.
-
-Docs: <https://www.quantconnect.com/docs/v2/ai-assistance/mcp-server/key-concepts#08-Troubleshooting>
-
 ### Which AI clients work with the QuantConnect MCP server?
 
 The docs have setup guides for Claude Code, GitHub Copilot in Local Platform, Cursor, and Devin Desktop. Other MCP clients can also connect, and the MCP website lists them in its feature support matrix. Clients that run in the terminal can edit files on your local computer.

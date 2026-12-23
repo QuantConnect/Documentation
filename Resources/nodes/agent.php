@@ -17,11 +17,6 @@
 </p>
 
 <p>
-	The free A-MICRO agent node can't connect to the remote MCP server.
-	To use the remote MCP server, <a href='/docs/v2/cloud-platform/organizations/resources#15-Add-Nodes'>add a paid agent node</a>.
-</p>
-
-<p>
 	The free A-MICRO agent node runs one deployment at a time per user, and each conversation stops 10 minutes after it starts.
 	Until then, the deployment stays active after each response, so you can send more prompts without waiting for a new server.
 	During that time, you can't start a new conversation on the A-MICRO node.
