@@ -120,6 +120,7 @@ The <code>/backtests/create</code> API provides a response in the following form
           "sortinoRatio": "string",
           "alpha": "string",
           "beta": "string",
+          "benchmarkCorrelation": "string",
           "annualStandardDeviation": "string",
           "annualVariance": "string",
           "informationRatio": "string",
@@ -161,12 +162,18 @@ The <code>/backtests/create</code> API provides a response in the following form
       }
     },
     "runtimeStatistics": {
+      "Annual Standard Deviation": "0.286",
+      "Benchmark Correlation": "0.691",
+      "Compounding Annual Return": "19.012%",
+      "Drawdown": "48.600%",
       "Equity": "$100.00",
       "Fees": "-$100.00",
       "Holdings": "$100.00",
       "Net Profit": "$100.00",
       "Probabilistic Sharpe Ratio": "50.00%",
       "Return": "50.00%",
+      "Sharpe Ratio": "0.753",
+      "Sortino Ratio": "1.084",
       "Unrealized": "$100.00",
       "Volume": "$100.00"
     },
@@ -196,6 +203,7 @@ The <code>/backtests/create</code> API provides a response in the following form
       "Profit-Loss Ratio": "string",
       "Alpha": "string",
       "Beta": "string",
+      "Benchmark Correlation": "string",
       "Annual Standard Deviation": "string",
       "Annual Variance": "string",
       "Information Ratio": "string",
@@ -268,6 +276,7 @@ The <code>/backtests/create</code> API provides a response in the following form
         "sortinoRatio": "string",
         "alpha": "string",
         "beta": "string",
+        "benchmarkCorrelation": "string",
         "annualStandardDeviation": "string",
         "annualVariance": "string",
         "informationRatio": "string",
@@ -404,7 +413,7 @@ The <code>/backtests/create</code> API provides a response in the following form
 <td width="20%">rollingWindow</td> <td> <code>object<br/><i><sub>nullable</sub></i></code> <br/> Rolling window detailed statistics.</td>
 </tr>
 <tr>
-<td width="20%">runtimeStatistics</td> <td> <code>RuntimeStatistics object<br/><i><sub>required</sub></i></code> <br/> Runtime banner/updating statistics in the title banner of the live algorithm GUI.</td>
+<td width="20%">runtimeStatistics</td> <td> <code>BacktestRuntimeStatistics object<br/><i><sub>required</sub></i></code> <br/> Runtime banner/updating statistics in the title banner of the live algorithm GUI.</td>
 </tr>
 <tr>
 <td width="20%">serverStatistics</td> <td> <code>ServerStatistics object</code> <br/> Status of the node that ran the backtest, including its CPU and RAM usage. The available keys depend on the version of LEAN that produced the results.</td>
@@ -524,6 +533,7 @@ The <code>/backtests/create</code> API provides a response in the following form
         "sortinoRatio": "string",
         "alpha": "string",
         "beta": "string",
+        "benchmarkCorrelation": "string",
         "annualStandardDeviation": "string",
         "annualVariance": "string",
         "informationRatio": "string",
@@ -565,12 +575,18 @@ The <code>/backtests/create</code> API provides a response in the following form
     }
   },
   "runtimeStatistics": {
+    "Annual Standard Deviation": "0.286",
+    "Benchmark Correlation": "0.691",
+    "Compounding Annual Return": "19.012%",
+    "Drawdown": "48.600%",
     "Equity": "$100.00",
     "Fees": "-$100.00",
     "Holdings": "$100.00",
     "Net Profit": "$100.00",
     "Probabilistic Sharpe Ratio": "50.00%",
     "Return": "50.00%",
+    "Sharpe Ratio": "0.753",
+    "Sortino Ratio": "1.084",
     "Unrealized": "$100.00",
     "Volume": "$100.00"
   },
@@ -600,6 +616,7 @@ The <code>/backtests/create</code> API provides a response in the following form
     "Profit-Loss Ratio": "string",
     "Alpha": "string",
     "Beta": "string",
+    "Benchmark Correlation": "string",
     "Annual Standard Deviation": "string",
     "Annual Variance": "string",
     "Information Ratio": "string",
@@ -672,6 +689,7 @@ The <code>/backtests/create</code> API provides a response in the following form
       "sortinoRatio": "string",
       "alpha": "string",
       "beta": "string",
+      "benchmarkCorrelation": "string",
       "annualStandardDeviation": "string",
       "annualVariance": "string",
       "informationRatio": "string",
@@ -858,6 +876,7 @@ The <code>/backtests/create</code> API provides a response in the following form
     "sortinoRatio": "string",
     "alpha": "string",
     "beta": "string",
+    "benchmarkCorrelation": "string",
     "annualStandardDeviation": "string",
     "annualVariance": "string",
     "informationRatio": "string",
@@ -1134,6 +1153,9 @@ The <code>/backtests/create</code> API provides a response in the following form
 <td width="20%">beta</td> <td> <code>string</code> <br/> Algorithm beta statistic - the covariance between the algorithm and benchmark performance, divided by benchmark variance.</td>
 </tr>
 <tr>
+<td width="20%">benchmarkCorrelation</td> <td> <code>string</code> <br/> Pearson correlation between the algorithm and benchmark daily returns.</td>
+</tr>
+<tr>
 <td width="20%">annualStandardDeviation</td> <td> <code>string</code> <br/> Annualized standard deviation.</td>
 </tr>
 <tr>
@@ -1181,6 +1203,7 @@ The <code>/backtests/create</code> API provides a response in the following form
   "sortinoRatio": "string",
   "alpha": "string",
   "beta": "string",
+  "benchmarkCorrelation": "string",
   "annualStandardDeviation": "string",
   "annualVariance": "string",
   "informationRatio": "string",
@@ -1311,9 +1334,21 @@ The <code>/backtests/create</code> API provides a response in the following form
 </table><table class="table qc-table">
 <thead>
 <tr>
-<th colspan="2"><code>RuntimeStatistics</code> Model</th>
+<th colspan="2"><code>BacktestRuntimeStatistics</code> Model</th>
 </tr>
 </thead>
+<tr>
+<td width="20%">Annual Standard Deviation</td> <td> <code>string<br/><i><sub>example: 0.286</sub></i></code> <br/> Annualized standard deviation.</td>
+</tr>
+<tr>
+<td width="20%">Benchmark Correlation</td> <td> <code>string<br/><i><sub>example: 0.691</sub></i></code> <br/> Pearson correlation between the algorithm and benchmark daily returns.</td>
+</tr>
+<tr>
+<td width="20%">Compounding Annual Return</td> <td> <code>string<br/><i><sub>example: 19.012%</sub></i></code> <br/> Annual compounded returns statistic based on the final-starting capital and years.</td>
+</tr>
+<tr>
+<td width="20%">Drawdown</td> <td> <code>string<br/><i><sub>example: 48.600%</sub></i></code> <br/> Drawdown maximum percentage.</td>
+</tr>
 <tr>
 <td width="20%">Equity</td> <td> <code>string<br/><i><sub>example: $100.00</sub></i></code> <br/> Total portfolio value.</td>
 </tr>
@@ -1333,6 +1368,12 @@ The <code>/backtests/create</code> API provides a response in the following form
 <td width="20%">Return</td> <td> <code>string<br/><i><sub>example: 50.00%</sub></i></code> <br/> Return.</td>
 </tr>
 <tr>
+<td width="20%">Sharpe Ratio</td> <td> <code>string<br/><i><sub>example: 0.753</sub></i></code> <br/> Sharpe ratio with respect to risk free rate; measures excess of return per unit of risk.</td>
+</tr>
+<tr>
+<td width="20%">Sortino Ratio</td> <td> <code>string<br/><i><sub>example: 1.084</sub></i></code> <br/> Sortino ratio with respect to risk free rate; measures excess of return per unit of downside risk.</td>
+</tr>
+<tr>
 <td width="20%">Unrealized</td> <td> <code>string<br/><i><sub>example: $100.00</sub></i></code> <br/> Unrealized profit/loss.</td>
 </tr>
 <tr>
@@ -1343,12 +1384,18 @@ The <code>/backtests/create</code> API provides a response in the following form
 <td>
 <div class="cli section-example-container"><pre>
 {
+  "Annual Standard Deviation": "0.286",
+  "Benchmark Correlation": "0.691",
+  "Compounding Annual Return": "19.012%",
+  "Drawdown": "48.600%",
   "Equity": "$100.00",
   "Fees": "-$100.00",
   "Holdings": "$100.00",
   "Net Profit": "$100.00",
   "Probabilistic Sharpe Ratio": "50.00%",
   "Return": "50.00%",
+  "Sharpe Ratio": "0.753",
+  "Sortino Ratio": "1.084",
   "Unrealized": "$100.00",
   "Volume": "$100.00"
 }</pre>
@@ -1452,6 +1499,9 @@ The <code>/backtests/create</code> API provides a response in the following form
 <td width="20%">Beta</td> <td> <code>string</code> <br/> Algorithm "beta" statistic - the covariance between the algorithm and benchmark performance, divided by benchmark's variance.</td>
 </tr>
 <tr>
+<td width="20%">Benchmark Correlation</td> <td> <code>string</code> <br/> Pearson correlation between the algorithm and benchmark daily returns.</td>
+</tr>
+<tr>
 <td width="20%">Annual Standard Deviation</td> <td> <code>string</code> <br/> Annualized standard deviation.</td>
 </tr>
 <tr>
@@ -1503,6 +1553,7 @@ The <code>/backtests/create</code> API provides a response in the following form
   "Profit-Loss Ratio": "string",
   "Alpha": "string",
   "Beta": "string",
+  "Benchmark Correlation": "string",
   "Annual Standard Deviation": "string",
   "Annual Variance": "string",
   "Information Ratio": "string",
