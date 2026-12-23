@@ -46,8 +46,8 @@ makes the number make sense.
   prerequisite subscriptions and the ongoing cost. The CLI prints the exact
   cost before it charges.
 - **The cheapest way to do X** is the smallest set of lines that does it. Live
-  trading through an external brokerage: Quant Researcher seat $10 + L-MICRO
-  $24 = $34 a month.
+  trading through an external brokerage: Quant Researcher seat $24 + L-MICRO
+  $24 = $48 a month.
 - **Dataset purchases are not refundable**: say so when someone is about to
   buy data.
 - **Link** the page with more detail from `docs.md`; a complete answer needs

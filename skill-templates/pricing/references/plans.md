@@ -10,7 +10,9 @@ listed in [docs.md](docs.md), read 2026-09-22.
 ## How a bill is built
 
 - **Billing is per organization, not per person.** Every account starts with a
-  personal organization on the Free tier. Resources (nodes, storage, data,
+  personal organization on the Free tier, which needs a one-time $1 charge to verify identities
+  and limit malicious agents; the $1 becomes QCC and grants an additional $9,
+  so the organization starts with $10 of Welcome to QC introductory credit. Resources (nodes, storage, data,
   QCC) belong to the organization and are shared by its members.
 - **The seat type sets the tier.** Buying Quant Researcher, Team, Trading Firm
   or Institution seats puts the organization on that tier. One seat per member.
@@ -21,7 +23,7 @@ listed in [docs.md](docs.md), read 2026-09-22.
   nodes and a support seat. The customer can add or remove any line under
   the Customize Plan tab (seats, compute nodes, add-ons, data,
   support). The cheapest paid organization is the Quant Researcher seat on its
-  own.
+  own, priced like a Team seat (Team's minimum is 2 seats).
 - **A pack's price is the sum of its lines at the minimum seat count.** Every
   seat needs a support seat: the pack's support seat covers one and Bronze
   covers the rest. Check: Institution Pack = 5 seats $480 + 3 x R8-16 $288 +
@@ -75,11 +77,15 @@ Portal). Only IB Financial Advisor accounts need Trading Firm.
 Notes that customers ask about:
 
 - **Free tier:** one free B-MICRO backtest node (20-second launch delay, 200
-  backtests a day), one free R-MICRO research node and one free A-MICRO agent node
-  (a weekly token allowance, conversations stop after 10 minutes). Upgrading keeps
+  backtests a day, 25 QCC per backtest), one free R-MICRO research node (25 QCC per
+  session, each stopped 1 hour after it starts) and one free A-MICRO agent node
+  (a weekly token allowance, Mia conversations stop after 10 minutes; it connects
+  to the remote MCP server, with no limit on MCP tool use from the member's own
+  Claude or OpenAI subscription). Upgrading keeps
   all three: each stays until a paid node of the same type replaces it, so a paid organization always has a
-  backtesting, research and agent node. Free data in the cloud covers every asset class at
-  minute to daily resolution. Free cannot buy anything: every add-on (nodes,
+  backtesting, research and agent node. A Free coding session stops 1 hour after it
+  starts, whatever the activity. Free data in the cloud covers every asset class at
+  minute to daily resolution. Apart from the one-time $1 charge, Free cannot buy anything: every add-on (nodes,
   storage, datasets, QCC-funded features) needs a paid organization first.
   Free has no live nodes, so it cannot paper trade: every live deployment,
   QuantConnect Paper Trading or an external brokerage's paper account included,
@@ -142,9 +148,12 @@ Notes that customers ask about:
   final cost, so hold about 50% more than the estimate), per-file dataset
   downloads with the LEAN CLI, notifications beyond the hourly free allowance
   (1 QCC each for email, Telegram or webhook; SMS 1 QCC in the US and Canada,
-  10 QCC elsewhere), and forum gifts.
+  10 QCC elsewhere), forum gifts, and runs on the free shared nodes: 25 QCC
+  ($0.25) per B-MICRO backtest and per R-MICRO research session, debited at
+  launch whatever the result and refused below 25 QCC. The $10 Welcome to QC
+  credit covers 40 of them.
 - **What QCC does not pay for:** seats, nodes, support, storage, AI assistant
-  usage, and backtests (backtests never consume QCC).
+  usage, and backtests or research on paid nodes.
 - **Investor perk:** QuantConnect investors (wefunder.com/quantconnect) get 10%
   back in QCC on annual subscriptions.
 
