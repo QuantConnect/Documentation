@@ -33,6 +33,8 @@ UNLIMITED = 2**63 - 1
 DEPRECATED = {"Alpha Stream Analytics", "Tradier"}
 # The catalog caps these at 1000 and 100 seats, but larger organizations are sold.
 NO_SEAT_CAP = {"Trading Firm Seat", "Institution Seat"}
+# Listed in a pack but not sold, so the catalog has no price for them.
+FREE_NODES = {"A-MICRO"}
 
 SECTIONS = [
     ("seats", "Seats", "One seat per member. The seat type sets the organization tier."),
@@ -112,7 +114,9 @@ def pack_price(pack: dict, index: dict) -> tuple[str, int, int]:
     lines = [(seats, index[pack["seatType"]])]
     for key in ("research", "backtest", "live", "agent"):
         if part := pack.get(key):
-            lines.append((part["quantity"], index[part["name"]]))
+            name = part["name"]
+            free_node = {"name": f"{name} (free)", "price": {"monthly": 0, "yearly": 0}}
+            lines.append((part["quantity"], free_node if name in FREE_NODES else index[name]))
     support = pack["support"]
     bronze = index["Bronze Support"]
     premium = support["name"] != bronze["name"]
