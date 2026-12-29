@@ -142,6 +142,12 @@ The Free tier requires a one-time $1 charge, which verifies your identity and li
 
 Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/organizations/tier-features#02-Free-Tier>
 
+### What happens when my Free tier credit runs out?
+
+If your organization has less than 25 QCC, backtests on the free B-MICRO node and research sessions on the free R-MICRO node don't start. To continue, purchase QCC, or upgrade to a paid tier and add a paid node. Upgrading alone doesn't remove the charge, because the free nodes cost 25 QCC per run on every tier.
+
+Docs: <https://www.quantconnect.com/docs/v2/cloud-platform/organizations/tier-features#02-Free-Tier>
+
 ### What do I get when I upgrade to the Quant Researcher tier?
 
 The Quant Researcher tier adds API access, the LEAN CLI, second and tick resolution data, and parameter optimization. You can have up to two backtesting nodes and two live trading nodes, and you can buy support seats. Quant Researcher organizations have no limit on the number of projects.

@@ -85,8 +85,9 @@ Notes that customers ask about:
   all three: each stays until a paid node of the same type replaces it, so a paid organization always has a
   backtesting, research and agent node. A Free coding session stops 1 hour after it
   starts, whatever the activity. Free data in the cloud covers every asset class at
-  minute to daily resolution. Apart from the one-time $1 charge, Free cannot buy anything: every add-on (nodes,
-  storage, datasets, QCC-funded features) needs a paid organization first.
+  minute to daily resolution. Free can buy QCC, which funds its runs
+  on the free nodes, but nothing else: every add-on (nodes, storage, datasets)
+  needs a paid organization first.
   Free has no live nodes, so it cannot paper trade: every live deployment,
   QuantConnect Paper Trading or an external brokerage's paper account included,
   needs a paid organization and a paid live node. Opening extra accounts to get
